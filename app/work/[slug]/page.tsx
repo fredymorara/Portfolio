@@ -161,7 +161,7 @@ export default async function ProjectDocPage({
   };
 
   return (
-    <main className="min-h-screen px-6 py-16 text-white md:px-12 md:py-24 xl:px-20">
+    <main className="min-h-screen px-6 pt-32 pb-16 text-white md:px-12 md:py-24 xl:px-20">
       {/* Schema.org Structured Data */}
       <script
         type="application/ld+json"
@@ -172,7 +172,7 @@ export default async function ProjectDocPage({
         {/* Back nav */}
         <Link
           href="/work"
-          className="mb-12 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/80 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start md:mb-16"
+          className="mb-12 hidden items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/80 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start md:inline-flex md:mb-16"
         >
           <ArrowLeft size={14} />
           <span>Back to Projects</span>
