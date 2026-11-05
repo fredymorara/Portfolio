@@ -1,14 +1,13 @@
 'use client';
 import { slugs, techs } from '@/constants/skills';
-import DotPattern from '../ui/dot-pattern';
 import IconCloud from '../ui/icon-cloud';
 import { motion } from 'framer-motion';
 
 const Techs = () => {
   return (
-    <section className="relative flex flex-col items-center justify-center overflow-hidden px-6 py-32 md:py-48" id="stack" aria-label="Technology Stack">
+    <section className="relative flex flex-col items-center justify-center overflow-hidden px-6 py-16 md:py-24" id="stack" aria-label="Technology Stack">
       <div className="relative z-10 w-full max-w-7xl">
-        <div className="mb-20 space-y-6 text-center flex flex-col items-center">
+        <div className="mb-12 space-y-6 text-center flex flex-col items-center">
           <h2 className="text-4xl font-medium tracking-tight md:text-6xl lg:text-7xl">
             The Stack
           </h2>
@@ -57,15 +56,6 @@ const Techs = () => {
           </motion.div>
         </div>
       </div>
-
-      <DotPattern
-        width={30}
-        height={30}
-        cx={1}
-        cy={1}
-        cr={1}
-        className="dot-pattern absolute inset-0 z-0 opacity-[0.15] [mask-image:radial-gradient(1000px_circle_at_center,#000,transparent)]"
-      />
     </section>
   );
 };

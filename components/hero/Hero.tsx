@@ -37,7 +37,7 @@ const Hero = () => {
         transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
         className="relative z-10 flex flex-col items-start sm:items-center mt-20 will-change-transform w-full max-w-7xl mx-auto"
       >
-        <h1 className="max-w-5xl text-left sm:text-center text-5xl font-medium tracking-tight text-white/95 sm:text-6xl md:text-[5rem] lg:text-[7rem] leading-[1.1]">
+        <h1 className="max-w-5xl text-left sm:text-center text-5xl font-medium tracking-tight text-white/95 sm:text-6xl md:text-[5rem] lg:text-[6rem] leading-[1.1]">
           Hello, I&apos;m Fredrick. <br />
           Full-Stack &amp; AI <span className="text-gradient-sunset italic pr-4 -mr-2">Developer.</span>
         </h1>

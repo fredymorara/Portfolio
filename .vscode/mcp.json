@@ -1,0 +1,36 @@
+{
+  "name": "watermelon-mcp",
+  "description": "Hosted MCP endpoint for discovering, comparing, composing, and installing source-backed Watermelon UI.",
+  "transport": "streamable-http",
+  "endpoint": "/mcp",
+  "website": "https://ui.watermelon.sh",
+  "developers": "https://ui.watermelon.sh/developers",
+  "status": "https://ui.watermelon.sh/developers/status",
+  "source": "https://github.com/WatermelonCorp/watermelon-platform",
+  "build": {
+    "packageVersion": "0.0.0",
+    "branch": "main",
+    "commitSha": "cc397d616b85cdd8ca1ebc5466aeafb0f0a07273",
+    "shortSha": "cc397d6",
+    "committedAt": "2026-10-23T19:17:58+05:30",
+    "generatedAt": "2026-10-23T19:17:58+05:30"
+  },
+  "tools": [
+    "search",
+    "get_component",
+    "get_inspiration",
+    "compose_page",
+    "list_categories",
+    "catalog_summary",
+    "list_catalog_entries",
+    "get_catalog_entry"
+  ],
+  "totalEntries": 849,
+  "counts": {
+    "components": 516,
+    "animated-components": 131,
+    "blocks": 189,
+    "dashboards": 12,
+    "templates": 1
+  }
+}

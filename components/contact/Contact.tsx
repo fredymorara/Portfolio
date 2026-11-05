@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 
 const Contact = () => {
   return (
-    <section className="relative px-6 py-32 md:py-48 flex justify-center" id="contact" aria-label="Contact Fredrick Momanyi Morara">
+    <section className="relative flex justify-center px-6 py-16 md:py-24" id="contact" aria-label="Contact Fredrick Momanyi Morara">
       <motion.div 
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -51,8 +51,6 @@ const Contact = () => {
               </Link>
             ))}
           </div>
-
-          <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_bottom_left,rgba(221,36,118,0.05)_0%,transparent_50%)]" />
         </div>
       </motion.div>
     </section>

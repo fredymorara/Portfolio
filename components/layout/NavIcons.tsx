@@ -7,11 +7,12 @@ interface NavIconsProps {
 
 const NavIcons = ({ isMobile }: NavIconsProps) => {
   return (
-    <div className={`flex items-center ${isMobile ? 'flex-col gap-8' : 'gap-4 md:gap-8'}`}>
+    <nav aria-label="Social links" className={`flex items-center ${isMobile ? 'flex-col gap-8' : 'gap-4 md:gap-8'}`}>
       <Link
         href="https://github.com/fredymorara/"
         className="group flex items-center justify-center gap-x-3"
         target="_blank"
+        rel="noopener noreferrer"
       >
         <Image
           src="/github.svg"
@@ -25,6 +26,7 @@ const NavIcons = ({ isMobile }: NavIconsProps) => {
         href="https://www.linkedin.com/in/freddymorara/"
         className="group flex items-center justify-center gap-x-3"
         target="_blank"
+        rel="noopener noreferrer"
       >
         <Image
           src="/linkedin.svg"
@@ -34,7 +36,7 @@ const NavIcons = ({ isMobile }: NavIconsProps) => {
           className="opacity-80 transition group-hover:opacity-100"
         />
       </Link>
-    </div>
+    </nav>
   );
 };
 export default NavIcons;

@@ -6,7 +6,6 @@ import { Outfit, Silkscreen } from 'next/font/google';
 import './globals.css';
 import NavBar from '@/components/layout/NavBar';
 import Footer from '@/components/layout/Footer';
-import AnimatedGridPattern from '@/components/ui/animated-grid-pattern';
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -440,24 +439,12 @@ export default function RootLayout({
           />
           <div className="fixed inset-0 -z-30 bg-background/70 pointer-events-none" />
 
-          <div className="pointer-events-none fixed top-0 -z-20 size-full overflow-hidden opacity-50 [mask-image:radial-gradient(1000px_circle_at_center,#000,transparent)]">
-            <AnimatedGridPattern
-              numSquares={100}
-              maxOpacity={0.2}
-              duration={3}
-              repeatDelay={10}
-              colors={['#DD2476','#FF512F','#DC3D43']}
-              className="inset-x-[4.5px] inset-y-[-30%] h-[150%]"
-            />
-          </div>
-          
           <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:text-black focus:px-4 focus:py-2 focus:rounded-md">
             Skip to main content
           </a>
           <NavBar />
           <main id="main-content">{children}</main>
           <Footer />
-          <div className="main-mask pointer-events-none fixed inset-0 -z-50" />
           <div className="pointer-events-none fixed inset-0 -z-40 bg-[url('/noise.png')] opacity-[0.03] mix-blend-overlay" />
         </MotionProvider>
       </body>

@@ -5,7 +5,7 @@ import ProjectCard from '@/components/ui/ProjectCard';
 const Projects = () => {
   const projects = getFeaturedProjects();
   return (
-    <div className="flex flex-col border-t border-white/10 mt-12">
+    <div className="mt-8 flex flex-col border-t border-white/10">
       {projects.map((project, index) => (
         <ProjectCard key={project.id} project={project} index={index} />
       ))}

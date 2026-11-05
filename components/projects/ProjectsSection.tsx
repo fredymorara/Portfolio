@@ -4,9 +4,9 @@ import { ArrowUpRight } from 'lucide-react';
 
 const ProjectsSection = () => {
   return (
-    <section className="relative py-32 md:py-48" id="projects" aria-label="Featured Projects">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-20 space-y-6">
+    <section className="relative px-6 py-16 md:px-12 md:py-24 xl:px-20" id="projects" aria-label="Featured Projects">
+      <div className="w-full">
+        <div className="mb-12 space-y-6">
           <h2 className="text-4xl font-medium tracking-tight md:text-6xl lg:text-7xl">
             Things I&apos;ve Built
           </h2>
@@ -17,7 +17,7 @@ const ProjectsSection = () => {
 
         <Projects />
 
-        <div className="mt-16 flex justify-end">
+        <div className="mt-10 flex justify-end">
           <Link
             href="/work"
             className="flex items-center gap-2 p-3 -mr-3 text-sm text-white/60 hover:text-white transition-colors duration-300 group"

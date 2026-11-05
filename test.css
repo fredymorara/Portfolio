@@ -2152,10 +2152,6 @@ body {
   background-color: rgb(255 255 255 / 0.05);
 }
 
-.bg-\[radial-gradient\(circle_at_bottom_left\2c rgba\(221\2c 36\2c 118\2c 0\.05\)_0\%\2c transparent_50\%\)\] {
-  background-image: radial-gradient(circle at bottom left,rgba(221,36,118,0.05) 0%,transparent 50%);
-}
-
 .bg-\[url\(\'\/noise\.png\'\)\] {
   background-image: url('/noise.png');
 }
@@ -2861,12 +2857,6 @@ body {
   animation-play-state: running;
 }
 
-.main-mask {
-  background-image: radial-gradient(circle at top right, rgba(20, 20, 25, 0.4), transparent 50%),
-                      radial-gradient(circle at bottom left, rgba(15, 15, 20, 0.4), transparent 50%);
-  opacity: 1;
-}
-
 /* Vanguard Double Bezel Architecture */
 
 .double-bezel-outer {
@@ -2977,16 +2967,6 @@ body {
   color: transparent;
 }
 
-.dot-pattern {
-  -webkit-mask-image: linear-gradient(0deg, #000, transparent),
-      linear-gradient(180deg, #000, transparent);
-          mask-image: linear-gradient(0deg, #000, transparent),
-      linear-gradient(180deg, #000, transparent);
-  -webkit-mask-composite: source-in, xor;
-          mask-composite: intersect;
-  /* mask-image: linear-gradient(transparent, #000, transparent); */
-}
-
 .\[--bg-size\:300\%\] {
   --bg-size: 300%;
 }
@@ -3014,11 +2994,6 @@ body {
 .\!\[mask-composite\:subtract\] {
   -webkit-mask-composite: source-out !important;
           mask-composite: subtract !important;
-}
-
-.\[mask-image\:radial-gradient\(1000px_circle_at_center\2c \#000\2c transparent\)\] {
-  -webkit-mask-image: radial-gradient(1000px circle at center,#000,transparent);
-          mask-image: radial-gradient(1000px circle at center,#000,transparent);
 }
 
 .\[mask\:linear-gradient\(\#fff_0_0\)_content-box\2c linear-gradient\(\#fff_0_0\)\] {

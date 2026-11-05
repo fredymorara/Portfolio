@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Logo from './Logo';
 import NavIcons from './NavIcons';
 import NavLinks from './NavLinks';
@@ -9,6 +9,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const NavBar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const previousOverflow = useRef<string | null>(null);
 
   useEffect(() => {
     const handleYScroll = () => {
@@ -22,10 +23,19 @@ const NavBar = () => {
 
   useEffect(() => {
     if (isMobileMenuOpen) {
+      previousOverflow.current ??= document.body.style.overflow;
       document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
+    } else if (previousOverflow.current !== null) {
+      document.body.style.overflow = previousOverflow.current;
+      previousOverflow.current = null;
     }
+
+    return () => {
+      if (previousOverflow.current !== null) {
+        document.body.style.overflow = previousOverflow.current;
+        previousOverflow.current = null;
+      }
+    };
   }, [isMobileMenuOpen]);
 
   return (

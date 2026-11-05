@@ -10,9 +10,9 @@ const PREVIEW_COUNT = 5;
 const Certifications = () => {
   const preview = certifications.filter(cert => cert.featured);
   return (
-    <section className="relative py-32 md:py-48" id="certifications" aria-label="Credentials">
+    <section className="relative px-6 py-16 md:py-24" id="certifications" aria-label="Credentials">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-20 space-y-6">
+        <div className="mb-12 space-y-6">
           <h2 className="text-4xl font-medium tracking-tight md:text-6xl lg:text-7xl text-white/95">
             Credentials
           </h2>
@@ -21,7 +21,7 @@ const Certifications = () => {
           </p>
         </div>
 
-        <div className="flex flex-col border-t border-white/10 mt-12">
+        <div className="flex flex-col border-t border-white/10 mt-8">
           {preview.map((cert, index) => (
             <motion.div
               key={cert.id}
