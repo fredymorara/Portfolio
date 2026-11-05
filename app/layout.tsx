@@ -9,13 +9,15 @@ import Footer from '@/components/layout/Footer';
 
 const outfit = Outfit({
   subsets: ['latin'],
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
   variable: '--font-outfit',
 });
 
 const silkscreen = Silkscreen({
   subsets: ['latin'],
   weight: ['400', '700'],
+  display: 'swap',
   variable: '--font-silkscreen',
 });
 
@@ -435,7 +437,7 @@ export default function RootLayout({
           {/* Global Background Elements */}
           <div 
             className="fixed inset-0 -z-30 opacity-40 mix-blend-screen bg-cover bg-center pointer-events-none"
-            style={{ backgroundImage: `url('/bghero.png')` }}
+            style={{ backgroundImage: `url('/bg-img.png')` }}
           />
           <div className="fixed inset-0 -z-30 bg-background/70 pointer-events-none" />
 

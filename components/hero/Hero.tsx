@@ -1,6 +1,11 @@
 'use client';
 
-import GradientWaves from '../ui/GradientWaves';
+import dynamic from 'next/dynamic';
+
+const GradientWaves = dynamic(() => import('../ui/GradientWaves'), {
+  ssr: false,
+  loading: () => <div className="absolute inset-0 bg-background" />,
+});
 import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -35,7 +40,7 @@ const Hero = () => {
         initial={{ y: 30, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
-        className="relative z-10 flex flex-col items-start sm:items-center mt-20 will-change-transform w-full max-w-7xl mx-auto"
+        className="relative z-10 flex flex-col items-start sm:items-center mt-20 w-full max-w-7xl mx-auto"
       >
         <h1 className="max-w-5xl text-left sm:text-center text-5xl font-medium tracking-tight text-white/95 sm:text-6xl md:text-[5rem] lg:text-[6rem] leading-[1.1]">
           Hello, I&apos;m Fredrick. <br />
@@ -50,20 +55,25 @@ const Hero = () => {
             </div>
           </a>
           
-          <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 px-6 py-3 sm:px-8 sm:py-4 text-base sm:text-lg rounded-full border border-white/10 bg-white/5 text-white/80 font-medium tracking-wide transition-all duration-500 hover:bg-white/10 hover:text-white hover:border-white/20">
+          <a
+            href="/cv.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center gap-3 px-6 py-3 sm:px-8 sm:py-4 text-base sm:text-lg rounded-full border border-white/15 bg-white/5 text-white/85 font-medium tracking-wide transition-all duration-300 hover:bg-white/10 hover:text-white hover:border-white/30 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
+          >
             <span>View Resume</span>
-            <ArrowUpRight size={18} className="opacity-70 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100" />
+            <ArrowUpRight size={18} className="opacity-80 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100" />
           </a>
         </div>
           
         <div className="flex flex-wrap justify-start sm:justify-center gap-3 mt-10 w-full sm:w-auto">
-          <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 font-Silkscreen text-xs uppercase text-white/60">
+          <span className="rounded-full bg-white/5 border border-white/10 px-3.5 py-1.5 font-Silkscreen text-xs uppercase text-white/75">
             React &amp; Next.js
           </span>
-          <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 font-Silkscreen text-xs uppercase text-white/60">
+          <span className="rounded-full bg-white/5 border border-white/10 px-3.5 py-1.5 font-Silkscreen text-xs uppercase text-white/75">
             Node.js &amp; Python
           </span>
-          <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 font-Silkscreen text-xs uppercase text-white/60">
+          <span className="rounded-full bg-white/5 border border-white/10 px-3.5 py-1.5 font-Silkscreen text-xs uppercase text-white/75">
             AI &amp; RAG Pipelines
           </span>
         </div>

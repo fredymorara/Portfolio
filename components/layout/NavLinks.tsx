@@ -6,11 +6,19 @@ interface NavLinksProps {
 }
 
 const NavLinks = ({ isMobile, onLinkClick }: NavLinksProps) => {
-  const cls = `transition-colors p-2 ${isMobile ? 'hover:text-accent-sunset-end -m-2' : 'hover:text-white md:-m-2'}`;
-  const containerCls = `flex ${isMobile ? 'flex-col gap-10 text-4xl font-medium tracking-tight text-white/70' : 'flex-col md:flex-row gap-6 md:gap-8 font-medium text-xs uppercase tracking-widest text-white/50'} items-center`;
+  const cls = `transition-all duration-200 p-2 rounded-md active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start ${
+    isMobile
+      ? 'hover:text-accent-sunset-end text-white/80 active:text-accent-sunset-start'
+      : 'text-white/70 hover:text-white md:-m-2'
+  }`;
+  const containerCls = `flex ${
+    isMobile
+      ? 'flex-col gap-10 text-4xl font-medium tracking-tight text-white/80'
+      : 'flex-col md:flex-row gap-6 md:gap-8 font-medium text-xs uppercase tracking-widest text-white/70'
+  } items-center`;
 
   return (
-    <nav className={containerCls}>
+    <nav aria-label="Main navigation" className={containerCls}>
       <Link onClick={onLinkClick} className={cls} href="/work">Projects</Link>
       <Link onClick={onLinkClick} className={cls} href="/#stack">Stack</Link>
       <Link onClick={onLinkClick} className={cls} href="/certificates">Certificates</Link>
@@ -19,4 +27,5 @@ const NavLinks = ({ isMobile, onLinkClick }: NavLinksProps) => {
     </nav>
   );
 };
+
 export default NavLinks;

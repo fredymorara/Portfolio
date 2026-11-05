@@ -1,5 +1,6 @@
 'use client';
-import { useState } from 'react';
+
+import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { getProjectCategories, ProjectCategory, projects } from '@/constants/projects';
@@ -18,9 +19,11 @@ const CATEGORY_MAP: Record<string, ProjectCategory> = {
 export default function WorkPage() {
   const [active, setActive] = useState('All');
 
-  const filtered = active === 'All'
-    ? projects
-    : projects.filter((p) => getProjectCategories(p).includes(CATEGORY_MAP[active]));
+  const filtered = useMemo(() => (
+    active === 'All'
+      ? projects
+      : projects.filter((p) => getProjectCategories(p).includes(CATEGORY_MAP[active]))
+  ), [active]);
 
   const siteUrl = 'https://freddymorara.tech';
   const jsonLd = {
@@ -48,11 +51,10 @@ export default function WorkPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="w-full">
-
         {/* Back nav */}
         <Link
           href="/"
-          className="mb-12 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/70 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start/70 md:mb-16"
+          className="mb-12 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/80 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start md:mb-16"
         >
           <ArrowLeft size={14} />
           <span>Home</span>
@@ -63,7 +65,7 @@ export default function WorkPage() {
           <h1 className="text-5xl md:text-7xl font-medium tracking-tight text-white/95">
             Things I&apos;ve Built
           </h1>
-          <p className="max-w-2xl text-lg text-white/50">
+          <p className="max-w-2xl text-lg text-white/70">
             Deployed applications built while studying. Each one involved choosing a stack, solving a real problem, and getting it to a live URL.
           </p>
         </div>
@@ -81,9 +83,8 @@ export default function WorkPage() {
             ))}
           </div>
         ) : (
-          <p className="text-white/30 py-24 text-center">No projects in this category yet.</p>
+          <p className="text-white/60 py-24 text-center">No projects in this category yet.</p>
         )}
-
       </div>
     </main>
   );

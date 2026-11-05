@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowLeft, ExternalLink, Download } from 'lucide-react';
 import { Metadata } from 'next';
 import { certifications } from '@/constants/certifications';
@@ -149,7 +150,7 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
       <div className="w-full">
         <Link
           href="/certificates"
-          className="mb-12 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/75 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start/70"
+          className="mb-12 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/80 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
         >
           <ArrowLeft size={14} />
           <span>Back to Certificates</span>
@@ -158,9 +159,9 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
         <div className="mb-12 flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8 border-b border-white/10">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <span className="text-sm font-medium text-white/60">{cert.issuer}</span>
-              <span className="text-white/20">·</span>
-              <span className="text-xs font-Silkscreen text-white/40 uppercase tracking-widest">{cert.date}</span>
+              <span className="text-sm font-medium text-white/70">{cert.issuer}</span>
+              <span className="text-white/30" aria-hidden="true">·</span>
+              <span className="text-xs font-Silkscreen text-white/65 uppercase tracking-widest">{cert.date}</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-medium tracking-tight text-white/95">
               {cert.title}
@@ -171,7 +172,7 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
                   href={cert.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm text-white/70 transition-all duration-300 hover:border-white/30 hover:bg-white/5 hover:text-white"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-white/80 transition-all duration-300 hover:border-white/40 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
                 >
                   <ExternalLink size={14} />
                   <span>Verify on {cert.issuer}</span>
@@ -181,7 +182,7 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
                 <a
                   href={safeUrl(cert.downloadUrl)}
                   download
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm text-white/70 transition-all duration-300 hover:border-white/30 hover:bg-white/5 hover:text-white"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-white/80 transition-all duration-300 hover:border-white/40 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
                 >
                   <Download size={14} />
                   <span>Download Certificate (PDF)</span>
@@ -192,10 +193,11 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
 
           {cert.badge && (
             <div className="shrink-0 h-24 w-24 md:h-28 md:w-28 rounded-2xl bg-white/5 overflow-hidden border border-white/10 p-2 flex items-center justify-center shadow-lg">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={safeUrl(cert.badge)}
                 alt={`${cert.title} badge`}
+                width={112}
+                height={112}
                 className="h-full w-full object-contain rounded-xl"
               />
             </div>
@@ -213,11 +215,12 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
                 />
               ) : (
                 <div className="relative">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={safeUrl(cert.pdfUrl)}
                     alt={`${cert.title} Certificate`}
-                    className="w-full h-auto block"
+                    width={1200}
+                    height={800}
+                    className="w-full h-auto block rounded-xl"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-black/20" aria-hidden="true" />
                 </div>
@@ -227,11 +230,11 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
 
           {cert.badges && cert.badges.length > 0 && (
             <div>
-              <h2 className="mb-6 text-2xl font-medium text-white/80">Courses completed for this certificate</h2>
+              <h2 className="mb-6 text-2xl font-medium text-white/90">Courses completed for this certificate</h2>
               <div className="flex flex-col gap-3">
                 {cert.badges.map((badge, idx) => (
-                  <div key={idx} className="group flex flex-col justify-between gap-4 rounded-xl border border-white/5 bg-card-bg px-6 py-4 transition-colors hover:border-white/10 sm:flex-row sm:items-center">
-                    <span className="text-white/70 transition-colors group-hover:text-white">
+                  <div key={idx} className="group flex flex-col justify-between gap-4 rounded-xl border border-white/10 bg-card-bg px-6 py-4 transition-colors hover:border-white/20 sm:flex-row sm:items-center">
+                    <span className="text-white/80 transition-colors group-hover:text-white">
                       {badge.title}
                     </span>
                     <div className="flex shrink-0 items-center gap-2">
@@ -239,7 +242,7 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
                         <a
                           href={safeUrl(badge.downloadUrl)}
                           download
-                          className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs text-white/50 transition-all duration-300 hover:border-white/30 hover:bg-white/5 hover:text-white"
+                          className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/70 transition-all duration-300 hover:border-white/40 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
                         >
                           <Download size={12} />
                           <span>Download</span>
@@ -250,7 +253,7 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
                           href={badge.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs text-white/50 transition-all duration-300 hover:border-white/30 hover:bg-white/5 hover:text-white"
+                          className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/70 transition-all duration-300 hover:border-white/40 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
                         >
                           <ExternalLink size={12} />
                           <span>Verify</span>

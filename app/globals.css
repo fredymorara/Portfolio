@@ -1,76 +1,37 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 body {
   background-color: #050505;
 }
+
 @layer base {
   :root {
-    /* COLORS */
+    /* Core Void & Sunset Theme Variables */
     --background: 0 0% 2%;
-    --foreground: 0 100% 100%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 4%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 345 78% 50%;
+    --accent-foreground: 0 0% 98%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 12 100% 59%;
     --radius: 0.5rem;
-    --white--ice: rgba(225, 240, 255, 1);
-    --solitude: rgba(234, 246, 255, 1);
-    --tundora: rgba(66, 66, 66, 1);
-    --mine--shaft: rgba(35, 35, 35, 1);
-    --cod--gray: rgba(23, 23, 23, 1);
-    --dove--gray-30: rgba(115, 115, 115, 0.30000001192092896);
-    --ocean--green: rgba(60, 177, 121, 1);
-    --celtic: rgba(15, 41, 30, 1);
-    --bush: rgba(17, 49, 35, 1);
-    --black--bean: rgba(12, 31, 23, 1);
-    --jungle--green: rgba(48, 164, 108, 1);
-    --green--pea: rgba(24, 121, 78, 1);
-    --jewel: rgba(13, 126, 126, 1);
-    --dodger--blue: rgba(54, 158, 255, 1);
-    --azure--radiance: rgba(0, 145, 255, 1);
-    --science--blue: rgba(0, 106, 220, 1);
-    --endeavour: rgba(9, 84, 165, 1);
-    --downriver: rgba(15, 48, 88, 1);
-    --blue--zodiac: rgba(16, 42, 76, 1);
-    --amethyst: rgba(157, 91, 210, 1);
-    --fuchsia--pink: rgba(142, 78, 198, 1);
-    --cerise: rgba(214, 64, 159, 1);
-    --disco: rgba(122, 29, 90, 1);
-    --wine--berry: rgba(69, 26, 55, 1);
-    --loulou: rgba(59, 10, 42, 1);
-    --revolver: rgba(43, 14, 68, 1);
-    --antique--bronze: rgba(89, 74, 5, 1);
-    --bracken: rgba(68, 31, 4, 1);
-    --valencia: rgba(220, 61, 67, 1);
-    --brick--red: rgba(205, 43, 49, 1);
-    --crown-of--thorns: rgba(130, 32, 37, 1);
-    --rose-of--sharon: rgba(189, 75, 0, 1);
-    --rose-of--sharon-2: rgba(189, 75, 0, 0.2);
-    --brown: rgba(148, 62, 0, 1);
-    --supernova: rgba(247, 206, 0, 1);
-    --tan--hide: rgba(250, 147, 78, 1);
-    --silver--chalice: rgba(165, 165, 165, 1);
   }
 }
+
 @layer base {
   * {
     @apply border-border;
@@ -82,6 +43,13 @@ body {
   ::selection {
     background: rgba(221, 36, 118, 0.35);
     color: #ffffff;
+  }
+
+  html {
+    caret-color: #ff512f;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.15) #050505;
+    text-underline-offset: 4px;
   }
 
   :focus-visible {
@@ -104,6 +72,7 @@ body {
     @apply bg-white/20;
   }
 }
+
 @layer utilities {
   /* Vanguard Double Bezel Architecture */
   .double-bezel-outer {
@@ -112,29 +81,31 @@ body {
   .double-bezel-inner {
     @apply rounded-[calc(2rem-6px)] bg-card-bg shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)];
   }
+
   /* Vanguard Button */
   .vanguard-btn {
-    @apply relative inline-flex items-center gap-3 sm:gap-4 rounded-full px-6 py-3 sm:px-8 sm:py-4 text-base sm:text-lg bg-white text-black font-semibold tracking-wide transition-all duration-700 ease-cinema hover:scale-[0.98] hover:shadow-[0_0_30px_rgba(221,36,118,0.3)];
+    @apply relative inline-flex items-center gap-3 sm:gap-4 rounded-full px-6 py-3 sm:px-8 sm:py-4 text-base sm:text-lg bg-white text-black font-semibold tracking-wide transition-all duration-500 ease-cinema hover:scale-[0.98] hover:shadow-[0_0_30px_rgba(221,36,118,0.3)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start;
   }
   .vanguard-btn-icon-wrapper {
-    @apply w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-accent-sunset-start text-white flex items-center justify-center transition-all duration-700 ease-cinema;
+    @apply w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-accent-sunset-start text-white flex items-center justify-center transition-all duration-500 ease-cinema;
   }
   .vanguard-btn:hover .vanguard-btn-icon-wrapper {
     @apply translate-x-1 -translate-y-[1px] scale-105 shadow-[0_0_15px_rgba(255,81,47,0.5)];
   }
+
   /* Sunset Architecture */
   .text-gradient-sunset {
     @apply text-accent-sunset-start;
   }
 }
 
+/* Hardened Motion Sensitivity */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0.15s !important;
   }
 }

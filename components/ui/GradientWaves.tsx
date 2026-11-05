@@ -251,7 +251,7 @@ const GradientWaves = ({
     const currentMouse = [0.5, 0.5];
     const targetMouse = [0.5, 0.5];
 
-    const onPointerMove = (e: any) => {
+    const onPointerMove = (e: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
       targetMouse[0] = (e.clientX - rect.left) / rect.width;
       targetMouse[1] = 1.0 - (e.clientY - rect.top) / rect.height;
@@ -268,7 +268,10 @@ const GradientWaves = ({
     let isPageVisible = !document.hidden;
     const t0 = performance.now();
 
-    const loop = (t: any) => {
+    const motionQuery = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    let prefersReducedMotion = motionQuery ? motionQuery.matches : false;
+
+    const loop = (t: number) => {
       program.uniforms.iTime.value = (t - t0) * 0.001;
       const tx = enableMouseRef.current ? targetMouse[0] : 0.5;
       const ty = enableMouseRef.current ? targetMouse[1] : 0.5;
@@ -281,14 +284,31 @@ const GradientWaves = ({
     };
 
     const tryStart = () => {
+      if (prefersReducedMotion) {
+        // Render single static frame without initiating requestAnimationFrame loop
+        renderer.render({ scene: mesh });
+        return;
+      }
       if (isVisible && isPageVisible && raf === 0) raf = requestAnimationFrame(loop);
     };
+
     const tryStop = () => {
       if (raf !== 0) {
         cancelAnimationFrame(raf);
         raf = 0;
       }
     };
+
+    const onMotionChange = (e: MediaQueryListEvent) => {
+      prefersReducedMotion = e.matches;
+      if (prefersReducedMotion) {
+        tryStop();
+        renderer.render({ scene: mesh });
+      } else {
+        tryStart();
+      }
+    };
+    motionQuery?.addEventListener('change', onMotionChange);
 
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -311,6 +331,7 @@ const GradientWaves = ({
       tryStop();
       ro.disconnect();
       io.disconnect();
+      motionQuery?.removeEventListener('change', onMotionChange);
       document.removeEventListener('visibilitychange', onVisibility);
       canvas.removeEventListener('pointermove', onPointerMove);
       canvas.removeEventListener('pointerleave', onPointerLeave);
@@ -318,9 +339,10 @@ const GradientWaves = ({
       try {
         canvas.remove();
       } catch {}
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-ignore
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      const loseContext = gl.getExtension('WEBGL_lose_context');
+      if (loseContext) {
+        loseContext.loseContext();
+      }
     };
   }, []);
 

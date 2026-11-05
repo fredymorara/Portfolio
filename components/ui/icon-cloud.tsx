@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import { useTheme } from 'next-themes';
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import {
   Cloud,
   fetchSimpleIcons,
@@ -9,6 +8,8 @@ import {
   renderSimpleIcon,
   SimpleIcon,
 } from 'react-icon-cloud';
+
+const emptySubscribe = () => () => {};
 
 export const cloudProps: Omit<ICloud, 'children'> = {
   containerProps: {
@@ -64,12 +65,7 @@ type IconData = Awaited<ReturnType<typeof fetchSimpleIcons>>;
 
 export default function IconCloud({ iconSlugs }: DynamicCloudProps) {
   const [data, setData] = useState<IconData | null>(null);
-  const { theme } = useTheme();
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const isMounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
   useEffect(() => {
     fetchSimpleIcons({ slugs: iconSlugs }).then(setData);
@@ -81,7 +77,7 @@ export default function IconCloud({ iconSlugs }: DynamicCloudProps) {
     return Object.values(data.simpleIcons).map((icon) =>
       renderCustomIcon(icon, 'dark'),
     );
-  }, [data, theme]);
+  }, [data]);
 
   if (!isMounted) return null;
 

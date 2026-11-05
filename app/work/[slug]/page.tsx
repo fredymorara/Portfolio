@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight, FileText } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { GithubIcon } from '@/components/ui/GithubIcon';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -169,11 +169,10 @@ export default async function ProjectDocPage({
       />
 
       <div className="w-full">
-
         {/* Back nav */}
         <Link
           href="/work"
-          className="mb-12 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/75 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start/70 md:mb-16"
+          className="mb-12 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/80 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start md:mb-16"
         >
           <ArrowLeft size={14} />
           <span>Back to Projects</span>
@@ -182,21 +181,21 @@ export default async function ProjectDocPage({
         {/* Project header */}
         <header className="mb-16 pb-12 border-b border-white/10">
           <div className="mb-4">
-            <span className="font-Silkscreen text-xs text-white/30 uppercase tracking-widest">
+            <span className="font-Silkscreen text-xs text-white/70 uppercase tracking-widest">
               {project.date}
             </span>
           </div>
           <h1 className="text-4xl font-medium tracking-tight text-white/95 mb-4 sm:text-5xl md:text-7xl">
             {project.title}
           </h1>
-          <p className="text-xl text-white/50 mb-10">{project.subtitle}</p>
+          <p className="text-xl text-white/70 mb-10 leading-relaxed">{project.subtitle}</p>
 
           {/* Stack */}
           <div className="flex flex-wrap gap-2 mb-10">
             {project.stack.map((tech) => (
               <span
                 key={tech}
-                className="px-3 py-1 text-[10px] uppercase font-Silkscreen tracking-wider text-white/40 bg-white/5 rounded-md border border-white/5"
+                className="px-3 py-1 text-[10px] uppercase font-Silkscreen tracking-wider text-white/75 bg-white/5 rounded-md border border-white/10"
               >
                 {tech}
               </span>
@@ -210,7 +209,7 @@ export default async function ProjectDocPage({
                 href={project.links.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition-opacity duration-300 hover:opacity-80"
+                className="flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition-opacity duration-300 hover:opacity-85 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
               >
                 <ArrowUpRight size={15} />
                 <span>View live</span>
@@ -221,21 +220,10 @@ export default async function ProjectDocPage({
                 href={project.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 text-sm font-medium text-white/60 transition-all duration-300 hover:border-white/30 hover:bg-white/10 hover:text-white"
+                className="flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-white/80 transition-all duration-300 hover:border-white/40 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
               >
                 <GithubIcon size={15} />
                 <span>GitHub</span>
-              </Link>
-            )}
-            {project.links.docs && (
-              <Link
-                href={project.links.docs}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 text-sm font-medium text-white/60 transition-all duration-300 hover:border-white/30 hover:bg-white/10 hover:text-white"
-              >
-                <FileText size={15} />
-                <span>Docs</span>
               </Link>
             )}
           </div>
@@ -243,21 +231,21 @@ export default async function ProjectDocPage({
 
         {/* MDX documentation */}
         {mdxContent ? (
-          <article className="bg-card-bg p-6 md:p-12 lg:p-16 rounded-3xl border border-white/10 shadow-[0_4px_30px_rgba(221,36,118,0.03)] prose prose-invert prose-lg max-w-none 
+          <article className="bg-card-bg p-5 sm:p-8 md:p-12 lg:p-16 rounded-2xl sm:rounded-3xl border border-white/10 shadow-[0_4px_30px_rgba(221,36,118,0.03)] prose prose-invert prose-lg max-w-none 
             prose-headings:font-medium prose-headings:tracking-tight prose-headings:text-white/90
-            prose-p:text-white/70 prose-p:leading-relaxed
+            prose-p:text-white/80 prose-p:leading-relaxed
             prose-a:text-accent-sunset-end prose-a:no-underline hover:prose-a:underline
-            prose-strong:text-white/90 prose-strong:font-medium
+            prose-strong:text-white/95 prose-strong:font-medium
             prose-code:text-accent-sunset-start prose-code:bg-white/5 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-code:before:content-none prose-code:after:content-none
-            prose-pre:bg-black/40 prose-pre:border prose-pre:border-white/10 prose-pre:rounded-xl
+            prose-pre:bg-black/40 prose-pre:overflow-x-auto prose-pre:border prose-pre:border-white/10 prose-pre:rounded-xl
             prose-img:rounded-xl prose-img:border prose-img:border-white/10
-            prose-ul:text-white/70 prose-li:marker:text-white/30">
+            prose-ul:text-white/80 prose-li:marker:text-white/40">
             <MDXRemote source={mdxContent} components={mdxComponents} />
           </article>
         ) : (
           <div className="py-24 text-center">
-            <p className="text-white/30 text-lg mb-4">Documentation coming soon.</p>
-            <p className="text-white/20 text-sm">Check the GitHub repo or live link above in the meantime.</p>
+            <p className="text-white/60 text-lg mb-4">Documentation coming soon.</p>
+            <p className="text-white/40 text-sm">Check the GitHub repo or live link above in the meantime.</p>
           </div>
         )}
 
@@ -265,13 +253,12 @@ export default async function ProjectDocPage({
         <div className="mt-24 pt-12 border-t border-white/10">
           <Link
             href="/work"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/75 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start/70"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/80 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
           >
             <ArrowLeft size={14} />
             <span>Back to Projects</span>
           </Link>
         </div>
-
       </div>
     </main>
   );

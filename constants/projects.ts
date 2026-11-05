@@ -3,7 +3,6 @@
 export interface ProjectLinks {
   live?: string;
   github?: string;
-  docs?: string;
 }
 
 export type ProjectCategory = 'web' | 'ai' | 'cloud' | 'fullstack';
