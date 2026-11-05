@@ -2,13 +2,13 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
-import { getProjectCategories, projects } from '@/constants/projects';
+import { getProjectCategories, ProjectCategory, projects } from '@/constants/projects';
 import FilterTabs from '@/components/ui/FilterTabs';
 import ProjectCard from '@/components/ui/ProjectCard';
 
 const TABS = ['All', 'Web Apps', 'AI', 'Cloud', 'Full-Stack'];
 
-const CATEGORY_MAP: Record<string, string> = {
+const CATEGORY_MAP: Record<string, ProjectCategory> = {
   'Web Apps': 'web',
   'AI': 'ai',
   'Cloud': 'cloud',
@@ -20,7 +20,7 @@ export default function WorkPage() {
 
   const filtered = active === 'All'
     ? projects
-    : projects.filter((p) => getProjectCategories(p).includes(CATEGORY_MAP[active] as 'web' | 'ai' | 'cloud' | 'fullstack'));
+    : projects.filter((p) => getProjectCategories(p).includes(CATEGORY_MAP[active]));
 
   const siteUrl = 'https://freddymorara.tech';
   const jsonLd = {

@@ -161,14 +161,14 @@ export default async function ProjectDocPage({
   };
 
   return (
-    <main className="min-h-screen text-white px-6 py-24">
+    <main className="min-h-screen px-6 py-16 text-white md:px-12 md:py-24 xl:px-20">
       {/* Schema.org Structured Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="mx-auto max-w-7xl">
+      <div className="w-full">
 
         {/* Back nav */}
         <Link
@@ -186,7 +186,7 @@ export default async function ProjectDocPage({
               {project.date}
             </span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-medium tracking-tight text-white/95 mb-4">
+          <h1 className="text-4xl font-medium tracking-tight text-white/95 mb-4 sm:text-5xl md:text-7xl">
             {project.title}
           </h1>
           <p className="text-xl text-white/50 mb-10">{project.subtitle}</p>
@@ -210,7 +210,7 @@ export default async function ProjectDocPage({
                 href={project.links.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black text-sm font-medium transition-opacity duration-300 hover:opacity-80"
+                className="flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition-opacity duration-300 hover:opacity-80"
               >
                 <ArrowUpRight size={15} />
                 <span>View live</span>
@@ -221,7 +221,7 @@ export default async function ProjectDocPage({
                 href={project.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/10 text-white/60 text-sm font-medium transition-all duration-300 hover:bg-white/10 hover:text-white hover:border-white/30"
+                className="flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 text-sm font-medium text-white/60 transition-all duration-300 hover:border-white/30 hover:bg-white/10 hover:text-white"
               >
                 <GithubIcon size={15} />
                 <span>GitHub</span>
@@ -232,7 +232,7 @@ export default async function ProjectDocPage({
                 href={project.links.docs}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/10 text-white/60 text-sm font-medium transition-all duration-300 hover:bg-white/10 hover:text-white hover:border-white/30"
+                className="flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 text-sm font-medium text-white/60 transition-all duration-300 hover:border-white/30 hover:bg-white/10 hover:text-white"
               >
                 <FileText size={15} />
                 <span>Docs</span>

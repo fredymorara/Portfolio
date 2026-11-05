@@ -79,7 +79,7 @@ const ProjectCard = ({ project, index = 0 }: ProjectCardProps) => {
             <Link
               href={project.links.live}
               target="_blank"
-              className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 text-white/60 text-xs font-medium transition-all duration-300 hover:bg-white hover:text-black hover:border-transparent"
+              className="flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-white/60 transition-all duration-300 hover:border-transparent hover:bg-white hover:text-black"
             >
               <ArrowUpRight size={14} />
               <span>Live</span>
@@ -89,7 +89,7 @@ const ProjectCard = ({ project, index = 0 }: ProjectCardProps) => {
             <Link
               href={project.links.github}
               target="_blank"
-              className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 text-white/60 text-xs font-medium transition-all duration-300 hover:bg-white/10 hover:text-white hover:border-white/30"
+              className="flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-white/60 transition-all duration-300 hover:border-white/30 hover:bg-white/10 hover:text-white"
             >
               <GithubIcon size={14} />
               <span>GitHub</span>
@@ -99,7 +99,7 @@ const ProjectCard = ({ project, index = 0 }: ProjectCardProps) => {
             <Link
               href={project.links.docs}
               target="_blank"
-              className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 text-white/60 text-xs font-medium transition-all duration-300 hover:bg-white/10 hover:text-white hover:border-white/30"
+              className="flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-white/60 transition-all duration-300 hover:border-white/30 hover:bg-white/10 hover:text-white"
             >
               <FileText size={14} />
               <span>Docs</span>
@@ -108,7 +108,7 @@ const ProjectCard = ({ project, index = 0 }: ProjectCardProps) => {
           {project.hasDocumentation && (
             <Link
               href={`/work/${project.slug}`}
-              className="flex items-center gap-2 px-4 py-2 rounded-full border border-accent-sunset-end/30 text-accent-sunset-end/80 text-xs font-medium transition-all duration-300 hover:bg-accent-sunset-end hover:text-white hover:border-transparent"
+              className="flex min-h-11 items-center gap-2 rounded-full border border-accent-sunset-end/30 px-4 py-2 text-xs font-medium text-accent-sunset-end/80 transition-all duration-300 hover:border-transparent hover:bg-accent-sunset-end hover:text-white"
             >
               <FileText size={14} />
               <span>Read docs</span>
@@ -137,22 +137,22 @@ const ProjectCard = ({ project, index = 0 }: ProjectCardProps) => {
         {/* Action links for mobile */}
         <div className="flex lg:hidden items-center gap-4 flex-wrap mt-2">
           {project.links.live && (
-            <Link href={project.links.live} target="_blank" className="flex items-center gap-1.5 p-2 -ml-2 text-sm text-white/70 hover:text-white transition-colors">
+            <Link href={project.links.live} target="_blank" className="flex min-h-11 items-center gap-1.5 px-2 -ml-2 text-sm text-white/70 hover:text-white transition-colors">
               <ArrowUpRight size={14} /><span>Live</span>
             </Link>
           )}
           {project.links.github && (
-            <Link href={project.links.github} target="_blank" className="flex items-center gap-1.5 p-2 text-sm text-white/70 hover:text-white transition-colors">
+            <Link href={project.links.github} target="_blank" className="flex min-h-11 items-center gap-1.5 px-2 text-sm text-white/70 hover:text-white transition-colors">
               <GithubIcon size={14} /><span>GitHub</span>
             </Link>
           )}
           {project.links.docs && (
-            <Link href={project.links.docs} target="_blank" className="flex items-center gap-1.5 p-2 text-sm text-white/70 hover:text-white transition-colors">
+            <Link href={project.links.docs} target="_blank" className="flex min-h-11 items-center gap-1.5 px-2 text-sm text-white/70 hover:text-white transition-colors">
               <FileText size={14} /><span>Docs</span>
             </Link>
           )}
           {project.hasDocumentation && (
-            <Link href={`/work/${project.slug}`} className="flex items-center gap-1.5 p-2 text-sm text-accent-sunset-end hover:text-accent-sunset-start transition-colors">
+            <Link href={`/work/${project.slug}`} className="flex min-h-11 items-center gap-1.5 px-2 text-sm text-accent-sunset-end hover:text-accent-sunset-start transition-colors">
               <FileText size={14} /><span>Read docs</span>
             </Link>
           )}

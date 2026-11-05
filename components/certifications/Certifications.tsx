@@ -80,7 +80,7 @@ const Certifications = () => {
                 </div>
               </div>
 
-              <div className="flex items-center shrink-0 mt-4 sm:mt-0 gap-3">
+              <div className="flex flex-wrap items-center shrink-0 mt-4 sm:mt-0 gap-3">
                 <span className="text-white/30 text-sm font-medium border border-white/5 bg-white/5 px-4 py-2 rounded-full group-hover:border-white/20 group-hover:text-white/80 transition-all duration-500 hidden md:block">
                   {cert.date}
                 </span>
@@ -88,7 +88,7 @@ const Certifications = () => {
                   <>
                     <Link
                       href={`/certificates/${cert.slug}`}
-                      className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 text-white/40 text-xs hover:text-white hover:border-white/30 hover:bg-white/5 transition-all duration-300"
+                      className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/10 px-4 py-2 text-xs text-white/40 transition-all duration-300 hover:border-white/30 hover:bg-white/5 hover:text-white"
                     >
                       <span className="hidden sm:inline">Details</span>
                       <span className="sm:hidden">More</span>
@@ -98,7 +98,7 @@ const Certifications = () => {
                         href={cert.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 text-white/40 text-xs hover:text-white hover:border-white/30 hover:bg-white/5 transition-all duration-300"
+                        className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/10 px-4 py-2 text-xs text-white/40 transition-all duration-300 hover:border-white/30 hover:bg-white/5 hover:text-white"
                       >
                         <ExternalLink size={12} />
                         <span className="hidden sm:inline">Verify</span>
@@ -111,7 +111,7 @@ const Certifications = () => {
                     href={cert.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 text-white/40 text-xs hover:text-white hover:border-white/30 hover:bg-white/5 transition-all duration-300"
+                    className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/10 px-4 py-2 text-xs text-white/40 transition-all duration-300 hover:border-white/30 hover:bg-white/5 hover:text-white"
                   >
                     <ExternalLink size={12} />
                     <span className="hidden sm:inline">View</span>

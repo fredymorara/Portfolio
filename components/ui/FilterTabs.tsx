@@ -15,7 +15,7 @@ const FilterTabs = ({ tabs, active, onChange }: FilterTabsProps) => {
           key={tab}
           onClick={() => onChange(tab)}
           aria-pressed={active === tab}
-          className={`px-5 py-2 rounded-full text-xs font-Silkscreen uppercase tracking-widest transition-all duration-300 border ${
+          className={`min-h-11 px-4 py-2 rounded-full text-xs font-Silkscreen uppercase tracking-widest transition-all duration-300 border sm:px-5 ${
             active === tab
               ? 'bg-white text-black border-white'
               : 'bg-white/5 text-white/50 border-white/10 hover:bg-white/10 hover:text-white/80 hover:border-white/20'

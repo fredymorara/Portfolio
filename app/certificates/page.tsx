@@ -142,7 +142,7 @@ export default function CertificatesPage() {
                   <>
                     <Link
                       href={`/certificates/${cert.slug}`}
-                      className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 text-white/40 text-xs hover:text-white hover:border-white/30 transition-all duration-300"
+                      className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/10 px-4 py-2 text-xs text-white/40 transition-all duration-300 hover:border-white/30 hover:text-white"
                     >
                       <span>Details</span>
                     </Link>
@@ -151,7 +151,7 @@ export default function CertificatesPage() {
                         href={cert.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 text-white/40 text-xs hover:text-white hover:border-white/30 transition-all duration-300"
+                        className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/10 px-4 py-2 text-xs text-white/40 transition-all duration-300 hover:border-white/30 hover:text-white"
                       >
                         <ExternalLink size={12} />
                         <span>Verify</span>
@@ -163,7 +163,7 @@ export default function CertificatesPage() {
                     href={cert.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 text-white/40 text-xs hover:text-white hover:border-white/30 transition-all duration-300"
+                    className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/10 px-4 py-2 text-xs text-white/40 transition-all duration-300 hover:border-white/30 hover:text-white"
                   >
                     <ExternalLink size={12} />
                     <span>View</span>

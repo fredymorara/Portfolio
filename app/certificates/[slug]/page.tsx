@@ -171,7 +171,7 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
                   href={cert.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 text-white/70 hover:text-white hover:border-white/30 hover:bg-white/5 transition-all duration-300 text-sm"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm text-white/70 transition-all duration-300 hover:border-white/30 hover:bg-white/5 hover:text-white"
                 >
                   <ExternalLink size={14} />
                   <span>Verify on {cert.issuer}</span>
@@ -181,7 +181,7 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
                 <a
                   href={safeUrl(cert.downloadUrl)}
                   download
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 text-white/70 hover:text-white hover:border-white/30 hover:bg-white/5 transition-all duration-300 text-sm"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm text-white/70 transition-all duration-300 hover:border-white/30 hover:bg-white/5 hover:text-white"
                 >
                   <Download size={14} />
                   <span>Download Certificate (PDF)</span>
@@ -239,7 +239,7 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
                         <a
                           href={safeUrl(badge.downloadUrl)}
                           download
-                          className="flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs text-white/50 transition-all duration-300 hover:border-white/30 hover:bg-white/5 hover:text-white"
+                          className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs text-white/50 transition-all duration-300 hover:border-white/30 hover:bg-white/5 hover:text-white"
                         >
                           <Download size={12} />
                           <span>Download</span>
@@ -250,7 +250,7 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
                           href={badge.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs text-white/50 transition-all duration-300 hover:border-white/30 hover:bg-white/5 hover:text-white"
+                          className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs text-white/50 transition-all duration-300 hover:border-white/30 hover:bg-white/5 hover:text-white"
                         >
                           <ExternalLink size={12} />
                           <span>Verify</span>
