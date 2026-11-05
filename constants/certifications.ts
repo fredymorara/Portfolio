@@ -124,7 +124,7 @@ export const certifications: Certification[] = [
     slug: 'ai-datacamp',
     title: 'Associate AI Engineer for Developers', 
     issuer: 'DataCamp', 
-    date: 'Apr 17, 2026', 
+    date: 'Sep 14, 2026', 
     category: 'ai',
     featured: true,
     pdfUrl: '/datacamp/Associate AI Engineer  for developers.png',
@@ -381,3 +381,20 @@ export const certifications: Certification[] = [
   // { id: 'genai-google', title: 'Introduction to Generative AI', issuer: 'Google', date: '2024', category: 'ai' },
   // { id: 'resp-ai-google', title: 'Introduction to Responsible AI', issuer: 'Google', date: '2024', category: 'ai' },
 ];
+
+const certificationWeight = (certification: Certification) =>
+  (certification.badges?.length ?? 0) * 10 +
+  (certification.pdfUrl ? 2 : 0) +
+  (certification.downloadUrl ? 1 : 0);
+
+export const getPrioritizedCertifications = (): Certification[] =>
+  certifications
+    .map((certification, index) => ({ certification, index }))
+    .sort((a, b) => (
+      certificationWeight(b.certification) - certificationWeight(a.certification) ||
+      a.index - b.index
+    ))
+    .map(({ certification }) => certification);
+
+export const getFeaturedCertifications = (): Certification[] =>
+  getPrioritizedCertifications().slice(0, 5);

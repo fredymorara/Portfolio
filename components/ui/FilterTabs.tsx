@@ -8,12 +8,13 @@ interface FilterTabsProps {
 
 const FilterTabs = ({ tabs, active, onChange }: FilterTabsProps) => {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-2" role="group" aria-label="Filter results">
       {tabs.map((tab) => (
         <button
           type="button"
           key={tab}
           onClick={() => onChange(tab)}
+          aria-pressed={active === tab}
           className={`px-5 py-2 rounded-full text-xs font-Silkscreen uppercase tracking-widest transition-all duration-300 border ${
             active === tab
               ? 'bg-white text-black border-white'

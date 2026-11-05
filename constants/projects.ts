@@ -6,13 +6,16 @@ export interface ProjectLinks {
   docs?: string;
 }
 
+export type ProjectCategory = 'web' | 'ai' | 'cloud' | 'fullstack';
+
 export interface Project {
   id: string;
   slug: string;
   title: string;
   subtitle: string;
   description: string;
-  category: 'web' | 'ai' | 'cloud' | 'fullstack';
+  category: ProjectCategory;
+  categories?: ProjectCategory[];
   stack: string[];
   date: string;
   featured: boolean;
@@ -81,6 +84,7 @@ export const projects: Project[] = [
     subtitle: 'Autonomous AI travel assistant',
     description: 'A multi-tool, autonomous AI travel assistant built on AWS Bedrock AgentCore, utilizing MCP Gateways and Lambda functions for real-time reasoning.',
     category: 'cloud',
+    categories: ['cloud', 'ai'],
     stack: ['AWS Bedrock', 'AWS Lambda', 'Python 3.12', 'MCP', 'Amazon Nova 2'],
     date: 'Aug 20, 2026',
     featured: true,
@@ -144,6 +148,7 @@ export const projects: Project[] = [
     subtitle: 'ReAct AI Recommendation Agent',
     description: 'An autonomous agent running a strict ReAct loop on AWS Bedrock AgentCore, utilizing MCP Gateways to filter and verify real-time restaurant availability.',
     category: 'cloud',
+    categories: ['cloud', 'ai'],
     stack: ['AWS Bedrock', 'AWS Lambda', 'Python 3.14', 'MCP', 'Amazon Nova 2'],
     date: 'Aug 21, 2026',
     featured: false,
@@ -159,6 +164,7 @@ export const projects: Project[] = [
     subtitle: 'Local Autonomous Travel Assistant',
     description: 'A purely programmatic autonomous ReAct travel planning assistant built in Python, using the AWS Bedrock converse API directly for fine-grained tool orchestration.',
     category: 'cloud',
+    categories: ['cloud', 'ai'],
     stack: ['AWS Bedrock', 'Python 3.14', 'boto3', 'Amazon Nova 2', 'Converse API'],
     date: 'Aug 22, 2026',
     featured: false,
@@ -173,6 +179,9 @@ export const projects: Project[] = [
 
 export const getFeaturedProjects = (): Project[] =>
   projects.filter((p) => p.featured);
+
+export const getProjectCategories = (project: Project): ProjectCategory[] =>
+  project.categories ?? [project.category];
 
 export const getProjectBySlug = (slug: string): Project | undefined =>
   projects.find((p) => p.slug === slug);

@@ -1,14 +1,15 @@
 'use client';
-import { certifications } from '@/constants/certifications';
+import { certifications, getFeaturedCertifications } from '@/constants/certifications';
 import { motion } from 'framer-motion';
 import { Award, ArrowUpRight, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { safeUrl } from '@/lib/utils';
 
-const PREVIEW_COUNT = 5;
-
 const Certifications = () => {
-  const preview = certifications.filter(cert => cert.featured);
+  const preview = getFeaturedCertifications();
+  const router = useRouter();
+
   return (
     <section className="relative px-6 py-16 md:py-24" id="certifications" aria-label="Certificates">
       <div className="mx-auto max-w-7xl px-6">
@@ -38,7 +39,25 @@ const Certifications = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1], delay: (index % 5) * 0.05 }}
-              className="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-8 border-b border-white/10 transition-all duration-700 bg-card-bg hover:border-accent-sunset-end/20 hover:shadow-[0_4px_30px_rgba(221,36,118,0.05)] px-4 md:px-8"
+              onClick={(event) => {
+                if (cert.slug && !(event.target instanceof Element && event.target.closest('a'))) {
+                  router.push(`/certificates/${cert.slug}`);
+                }
+              }}
+              onKeyDown={(event) => {
+                if (
+                  cert.slug &&
+                  !(event.target instanceof Element && event.target.closest('a')) &&
+                  (event.key === 'Enter' || event.key === ' ')
+                ) {
+                  event.preventDefault();
+                  router.push(`/certificates/${cert.slug}`);
+                }
+              }}
+              role={cert.slug ? 'link' : undefined}
+              tabIndex={cert.slug ? 0 : undefined}
+              aria-label={cert.slug ? `Read certificate details for ${cert.title}` : undefined}
+              className={`group relative flex flex-col justify-between gap-4 py-8 border-b border-white/10 transition-all duration-700 bg-card-bg hover:border-accent-sunset-end/20 hover:shadow-[0_4px_30px_rgba(221,36,118,0.05)] px-4 md:px-8 sm:flex-row sm:items-center ${cert.slug ? 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start/70' : ''}`}
             >
               <div className="flex items-center gap-6">
                 {cert.badge ? (

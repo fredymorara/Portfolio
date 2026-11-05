@@ -2,9 +2,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
-import { certifications, Certification } from '@/constants/certifications';
+import { useRouter } from 'next/navigation';
+import { certifications, Certification, getPrioritizedCertifications } from '@/constants/certifications';
 import FilterTabs from '@/components/ui/FilterTabs';
-import { safeUrl } from '@/lib/utils';
 
 const TABS = ['All', 'AI & ML', 'Cloud', 'Full-Stack', 'Fundamentals'];
 
@@ -17,10 +17,12 @@ const CATEGORY_MAP: Record<string, Certification['category']> = {
 
 export default function CertificatesPage() {
   const [active, setActive] = useState('All');
+  const router = useRouter();
+  const prioritizedCertifications = getPrioritizedCertifications();
 
   const filtered = active === 'All'
-    ? certifications
-    : certifications.filter((c) => c.category === CATEGORY_MAP[active]);
+    ? prioritizedCertifications
+    : prioritizedCertifications.filter((c) => c.category === CATEGORY_MAP[active]);
 
   const siteUrl = 'https://freddymorara.tech';
   const jsonLd = {
@@ -32,7 +34,7 @@ export default function CertificatesPage() {
     url: `${siteUrl}/certificates`,
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: certifications.map((c, idx) => ({
+      itemListElement: prioritizedCertifications.map((c, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
         name: c.title,
@@ -42,27 +44,24 @@ export default function CertificatesPage() {
   };
 
   return (
-    <main className="min-h-screen text-white px-6 py-24">
+    <main className="min-h-screen px-6 py-16 text-white md:px-12 md:py-24 xl:px-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="mx-auto max-w-7xl">
+      <div className="w-full">
 
         {/* Back nav */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-white/40 hover:text-white text-sm mb-16 transition-colors duration-300"
+          className="mb-12 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/70 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start/70 md:mb-16"
         >
           <ArrowLeft size={14} />
           <span>Home</span>
         </Link>
 
         {/* Header */}
-        <div className="mb-16 space-y-6">
-          <div className="w-fit rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-white/50 backdrop-blur-md">
-            Continuous Learning
-          </div>
+        <div className="mb-12 max-w-3xl space-y-6 md:mb-16">
           <h1 className="text-5xl md:text-7xl font-medium tracking-tight text-white/95">
             Certificates
           </h1>
@@ -81,9 +80,10 @@ export default function CertificatesPage() {
           {filtered.length} certificate{filtered.length !== 1 ? 's' : ''}
         </p>
 
-        {/* Credential list */}
-        <div className="divide-y divide-white/5">
-          {filtered.map((cert) => {
+        {/* Certificate list */}
+        {filtered.length > 0 ? (
+          <div className="divide-y divide-white/5">
+            {filtered.map((cert) => {
             const catStyles = {
               ai: 'text-[#39e75f]/60 border-[#39e75f]/20 bg-[#39e75f]/5',
               cloud: 'text-[#ADD8E6]/60 border-[#ADD8E6]/20 bg-[#ADD8E6]/5',
@@ -98,18 +98,30 @@ export default function CertificatesPage() {
               fundamentals: 'Fundamentals'
             }[cert.category] || 'Fundamentals';
 
-            return (
-              <div
+              return (
+                <div
                 key={cert.id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-6 group"
+                onClick={(event) => {
+                  if (cert.slug && !(event.target instanceof Element && event.target.closest('a'))) {
+                    router.push(`/certificates/${cert.slug}`);
+                  }
+                }}
+                onKeyDown={(event) => {
+                  if (
+                    cert.slug &&
+                    !(event.target instanceof Element && event.target.closest('a')) &&
+                    (event.key === 'Enter' || event.key === ' ')
+                  ) {
+                    event.preventDefault();
+                    router.push(`/certificates/${cert.slug}`);
+                  }
+                }}
+                role={cert.slug ? 'link' : undefined}
+                tabIndex={cert.slug ? 0 : undefined}
+                aria-label={cert.slug ? `Read certificate details for ${cert.title}` : undefined}
+                className={`group flex flex-col justify-between gap-4 py-6 sm:flex-row sm:items-center ${cert.slug ? 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start/70' : ''}`}
               >
               <div className="flex items-center gap-4">
-                {cert.badge && (
-                  <div className="flex shrink-0 h-12 w-12 items-center justify-center rounded-xl bg-white/5 overflow-hidden border border-white/10 p-1">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={safeUrl(cert.badge)} alt={`${cert.title} badge`} className="h-full w-full object-contain" />
-                  </div>
-                )}
                 <div className="flex flex-col gap-1">
                   <span className="text-lg font-medium text-white/80 group-hover:text-white transition-colors duration-300">
                     {cert.title}
@@ -159,9 +171,14 @@ export default function CertificatesPage() {
                 ) : null}
               </div>
             </div>
-            );
-          })}
-        </div>
+                );
+            })}
+          </div>
+        ) : (
+          <p className="py-24 text-center text-lg text-white/30">
+            No certificates in this category yet.
+          </p>
+        )}
 
       </div>
     </main>

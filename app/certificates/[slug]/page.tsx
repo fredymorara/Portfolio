@@ -139,17 +139,17 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
   };
 
   return (
-    <main className="min-h-screen text-white px-6 py-24">
+    <main className="min-h-screen px-6 py-16 text-white md:px-12 md:py-24 xl:px-20">
       {/* Schema.org Structured Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="mx-auto max-w-7xl">
+      <div className="w-full">
         <Link
           href="/certificates"
-          className="inline-flex items-center gap-2 text-white/40 hover:text-white text-sm mb-12 transition-colors duration-300"
+          className="mb-12 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/75 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start/70"
         >
           <ArrowLeft size={14} />
           <span>Back to Certificates</span>
@@ -202,62 +202,67 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
           )}
         </div>
 
-        {cert.pdfUrl && (
-          <div className={`mb-16 mx-auto rounded-xl border border-white/10 overflow-hidden bg-white/5 w-full max-w-4xl ${cert.pdfUrl.endsWith('.pdf') ? 'aspect-[4/3] md:aspect-[16/9]' : ''}`}>
-            {cert.pdfUrl.endsWith('.pdf') ? (
-              <iframe 
-                src={`${safeUrl(cert.pdfUrl)}#toolbar=0&view=FitH`}
-                className="w-full h-full"
-                title={`${cert.title} Certificate`}
-              />
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img 
-                src={safeUrl(cert.pdfUrl)} 
-                alt={`${cert.title} Certificate`} 
-                className="w-full h-auto block"
-              />
-            )}
-          </div>
-        )}
-
-        {cert.badges && cert.badges.length > 0 && (
-          <div className="w-full max-w-4xl mx-auto mt-12">
-            <h2 className="text-2xl font-medium mb-6 text-white/80">Modules Completed in this Path</h2>
-            <div className="flex flex-col gap-3">
-              {cert.badges.map((badge, idx) => (
-                <div key={idx} className="py-4 px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group bg-card-bg rounded-xl border border-white/5 hover:border-white/10 transition-colors">
-                  <span className="text-white/70 group-hover:text-white transition-colors">
-                    {badge.title}
-                  </span>
-                  <div className="flex items-center gap-2 shrink-0">
-                    {badge.downloadUrl && (
-                      <a
-                        href={safeUrl(badge.downloadUrl)}
-                        download
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 text-white/50 text-xs hover:text-white hover:border-white/30 hover:bg-white/5 transition-all duration-300"
-                      >
-                        <Download size={12} />
-                        <span>Download</span>
-                      </a>
-                    )}
-                    {badge.link && (
-                      <Link
-                        href={badge.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 text-white/50 text-xs hover:text-white hover:border-white/30 hover:bg-white/5 transition-all duration-300"
-                      >
-                        <ExternalLink size={12} />
-                        <span>Verify</span>
-                      </Link>
-                    )}
-                  </div>
+        <div className={`grid gap-10 ${cert.badges && cert.badges.length > 0 ? 'lg:grid-cols-[minmax(0,1.35fr)_minmax(20rem,0.65fr)] lg:items-start' : ''}`}>
+          {cert.pdfUrl && (
+            <div className={`relative rounded-xl border border-white/10 overflow-hidden bg-white/5 w-full ${cert.pdfUrl.endsWith('.pdf') ? 'aspect-[4/3] md:aspect-[16/9]' : ''}`}>
+              {cert.pdfUrl.endsWith('.pdf') ? (
+                <iframe
+                  src={`${safeUrl(cert.pdfUrl)}#toolbar=0&view=FitH`}
+                  className="w-full h-full"
+                  title={`${cert.title} Certificate`}
+                />
+              ) : (
+                <div className="relative">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={safeUrl(cert.pdfUrl)}
+                    alt={`${cert.title} Certificate`}
+                    className="w-full h-auto block"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-black/20" aria-hidden="true" />
                 </div>
-              ))}
+              )}
             </div>
-          </div>
-        )}
+          )}
+
+          {cert.badges && cert.badges.length > 0 && (
+            <div>
+              <h2 className="mb-6 text-2xl font-medium text-white/80">Courses completed for this certificate</h2>
+              <div className="flex flex-col gap-3">
+                {cert.badges.map((badge, idx) => (
+                  <div key={idx} className="group flex flex-col justify-between gap-4 rounded-xl border border-white/5 bg-card-bg px-6 py-4 transition-colors hover:border-white/10 sm:flex-row sm:items-center">
+                    <span className="text-white/70 transition-colors group-hover:text-white">
+                      {badge.title}
+                    </span>
+                    <div className="flex shrink-0 items-center gap-2">
+                      {badge.downloadUrl && (
+                        <a
+                          href={safeUrl(badge.downloadUrl)}
+                          download
+                          className="flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs text-white/50 transition-all duration-300 hover:border-white/30 hover:bg-white/5 hover:text-white"
+                        >
+                          <Download size={12} />
+                          <span>Download</span>
+                        </a>
+                      )}
+                      {badge.link && (
+                        <Link
+                          href={badge.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs text-white/50 transition-all duration-300 hover:border-white/30 hover:bg-white/5 hover:text-white"
+                        >
+                          <ExternalLink size={12} />
+                          <span>Verify</span>
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </main>
   );

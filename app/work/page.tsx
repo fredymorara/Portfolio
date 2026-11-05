@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
-import { projects } from '@/constants/projects';
+import { getProjectCategories, projects } from '@/constants/projects';
 import FilterTabs from '@/components/ui/FilterTabs';
 import ProjectCard from '@/components/ui/ProjectCard';
 
@@ -20,7 +20,7 @@ export default function WorkPage() {
 
   const filtered = active === 'All'
     ? projects
-    : projects.filter((p) => p.category === CATEGORY_MAP[active]);
+    : projects.filter((p) => getProjectCategories(p).includes(CATEGORY_MAP[active] as 'web' | 'ai' | 'cloud' | 'fullstack'));
 
   const siteUrl = 'https://freddymorara.tech';
   const jsonLd = {
@@ -42,27 +42,24 @@ export default function WorkPage() {
   };
 
   return (
-    <main className="min-h-screen text-white px-6 py-24">
+    <main className="min-h-screen px-6 py-16 text-white md:px-12 md:py-24 xl:px-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="mx-auto max-w-7xl">
+      <div className="w-full">
 
         {/* Back nav */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-white/40 hover:text-white text-sm mb-16 transition-colors duration-300"
+          className="mb-12 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/70 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start/70 md:mb-16"
         >
           <ArrowLeft size={14} />
           <span>Home</span>
         </Link>
 
         {/* Header */}
-        <div className="mb-16 space-y-6">
-          <div className="w-fit rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-white/50 backdrop-blur-md">
-            My Work
-          </div>
+        <div className="mb-12 max-w-3xl space-y-6 md:mb-16">
           <h1 className="text-5xl md:text-7xl font-medium tracking-tight text-white/95">
             Things I&apos;ve Built
           </h1>
