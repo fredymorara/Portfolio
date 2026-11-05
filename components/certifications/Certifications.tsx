@@ -10,22 +10,22 @@ const PREVIEW_COUNT = 5;
 const Certifications = () => {
   const preview = certifications.filter(cert => cert.featured);
   return (
-    <section className="relative px-6 py-16 md:py-24" id="certifications" aria-label="Credentials">
+    <section className="relative px-6 py-16 md:py-24" id="certifications" aria-label="Certificates">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="space-y-6">
             <h2 className="text-4xl font-medium tracking-tight md:text-6xl lg:text-7xl text-white/95">
-              Credentials
+              Certificates
             </h2>
             <p className="max-w-2xl text-lg text-white/60 md:text-xl">
               Alongside building, I&apos;ve been studying systematically, covering AI fundamentals, cloud infrastructure, and software engineering across Google, Microsoft, AWS, and DataCamp.
             </p>
           </div>
           <Link
-            href="/credentials"
+            href="/certificates"
             className="group inline-flex shrink-0 items-center gap-3 self-start rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-white/75 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white focus-visible:border-accent-sunset-start md:self-auto"
           >
-            <span>View all {certifications.length} credentials</span>
+            <span>View all {certifications.length} certificates</span>
             <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
@@ -68,7 +68,7 @@ const Certifications = () => {
                 {cert.slug && (
                   <>
                     <Link
-                      href={`/credentials/${cert.slug}`}
+                      href={`/certificates/${cert.slug}`}
                       className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 text-white/40 text-xs hover:text-white hover:border-white/30 hover:bg-white/5 transition-all duration-300"
                     >
                       <span className="hidden sm:inline">Details</span>
@@ -108,10 +108,10 @@ const Certifications = () => {
             Showing {preview.length} of {certifications.length}
           </span>
           <Link
-            href="/credentials"
+            href="/certificates"
             className="group inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-white/75 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white focus-visible:border-accent-sunset-start"
           >
-            <span>View all {certifications.length} credentials</span>
+            <span>View all {certifications.length} certificates</span>
             <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>

@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: 'https://freddymorara.tech/credentials',
+      url: 'https://freddymorara.tech/certificates',
       lastModified,
       changeFrequency: 'weekly',
       priority: 0.9,
@@ -48,14 +48,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Dynamic Credential Routes
-  const credentialRoutes: MetadataRoute.Sitemap = certifications
+  const certificateRoutes: MetadataRoute.Sitemap = certifications
     .filter((cert) => cert.slug)
     .map((cert) => ({
-      url: `https://freddymorara.tech/credentials/${cert.slug}`,
+      url: `https://freddymorara.tech/certificates/${cert.slug}`,
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.85,
     }));
 
-  return [...staticRoutes, ...projectRoutes, ...credentialRoutes];
+  return [...staticRoutes, ...projectRoutes, ...certificateRoutes];
 }

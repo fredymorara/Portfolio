@@ -20,6 +20,14 @@ const Footer = () => {
             </p>
           </div>
 
+          <nav aria-label="Portfolio pages" className="flex flex-col gap-6">
+            <h4 className="font-Silkscreen text-[10px] uppercase tracking-[0.2em] text-white/50">Explore</h4>
+            <div className="flex gap-6 text-sm text-white/60">
+              <Link href="/work" className="transition-colors hover:text-white">Projects</Link>
+              <Link href="/certificates" className="transition-colors hover:text-white">Certificates</Link>
+            </div>
+          </nav>
+
           <nav aria-label="Social media links" className="flex flex-col gap-6">
             <h4 className="font-Silkscreen text-[10px] uppercase tracking-[0.2em] text-white/50">Connect</h4>
             <ul className="flex gap-4">
