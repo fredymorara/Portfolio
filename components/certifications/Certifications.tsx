@@ -12,13 +12,22 @@ const Certifications = () => {
   return (
     <section className="relative px-6 py-16 md:py-24" id="certifications" aria-label="Credentials">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-12 space-y-6">
-          <h2 className="text-4xl font-medium tracking-tight md:text-6xl lg:text-7xl text-white/95">
-            Credentials
-          </h2>
-          <p className="max-w-2xl text-lg text-white/60 md:text-xl">
-            Alongside building, I&apos;ve been studying systematically, covering AI fundamentals, cloud infrastructure, and software engineering across Google, Microsoft, AWS, and DataCamp.
-          </p>
+        <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="space-y-6">
+            <h2 className="text-4xl font-medium tracking-tight md:text-6xl lg:text-7xl text-white/95">
+              Credentials
+            </h2>
+            <p className="max-w-2xl text-lg text-white/60 md:text-xl">
+              Alongside building, I&apos;ve been studying systematically, covering AI fundamentals, cloud infrastructure, and software engineering across Google, Microsoft, AWS, and DataCamp.
+            </p>
+          </div>
+          <Link
+            href="/credentials"
+            className="group inline-flex shrink-0 items-center gap-3 self-start rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-white/75 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white focus-visible:border-accent-sunset-start md:self-auto"
+          >
+            <span>View all {certifications.length} credentials</span>
+            <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
         </div>
 
         <div className="flex flex-col border-t border-white/10 mt-8">
@@ -94,16 +103,16 @@ const Certifications = () => {
           ))}
         </div>
 
-        <div className="mt-10 flex items-center justify-between">
+        <div className="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-xs text-white/30 font-Silkscreen uppercase tracking-widest">
             Showing {preview.length} of {certifications.length}
           </span>
           <Link
             href="/credentials"
-            className="flex items-center gap-2 p-3 -mr-3 text-sm text-white/60 hover:text-white transition-colors duration-300 group"
+            className="group inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-white/75 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white focus-visible:border-accent-sunset-start"
           >
-            <span>See all {certifications.length} credentials</span>
-            <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <span>View all {certifications.length} credentials</span>
+            <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
       </div>
