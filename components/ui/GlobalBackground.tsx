@@ -44,7 +44,7 @@ function StaticField() {
       className="absolute inset-0"
       style={{
         background:
-          'radial-gradient(ellipse at 28% 68%, hsl(var(--accent-sunset-end) / 0.22) 0%, hsl(var(--accent-sunset-start) / 0.12) 45%, transparent 78%)',
+          'radial-gradient(ellipse at 28% 68%, hsl(var(--sunset-wave) / 0.42) 0%, hsl(var(--accent-sunset-start) / 0.16) 38%, transparent 72%)',
       }}
     />
   );
@@ -96,6 +96,7 @@ export default function GlobalBackground() {
             grain={false}
             maxDpr={1}
             fps={24}
+            resolutionScale={0.4}
           />
         ) : (
           <StaticField />

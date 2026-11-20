@@ -30,6 +30,7 @@ function KineticName({ reduce }: { reduce: boolean | null }) {
           {word.split('').map((character, charIndex) => (
             <motion.span
               key={`${word}-${charIndex}`}
+              data-motion-blur
               className="inline-block origin-bottom"
               variants={reduce ? undefined : letter}
               initial={reduce ? { opacity: 0 } : 'hidden'}
@@ -70,12 +71,7 @@ const Hero = () => {
       aria-label="Fredrick Momanyi Morara — full-stack and AI developer"
       className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden px-6 pb-16 pt-28 md:px-12 md:pb-20 xl:px-20"
     >
-      {/* The sunset field is global; this only softens it behind the type. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_28%_58%,rgba(5,5,5,0.05)_0%,rgba(5,5,5,0.32)_55%,rgba(5,5,5,0.72)_100%)]"
-      />
-
+      {/* The hero lets the global sunset field show through unshaded. */}
       <div className="relative z-10 mx-auto w-full max-w-[1400px]">
         <div>
           <div className="text-[clamp(3rem,10.2vw,7rem)]">
@@ -95,6 +91,7 @@ const Hero = () => {
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={roleIndex}
+                  data-motion-blur
                   initial={reduce ? { opacity: 0 } : { y: '65%', opacity: 0, filter: 'blur(6px)' }}
                   animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
                   exit={reduce ? { opacity: 0 } : { y: '-65%', opacity: 0, filter: 'blur(6px)' }}

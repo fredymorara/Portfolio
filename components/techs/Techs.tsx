@@ -8,7 +8,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 const Techs = () => {
   return (
     <section
-      className="relative border-t border-white/10 px-6 py-20 md:px-12 md:py-28 xl:px-20"
+      className="relative border-t border-white/10 bg-background/30 px-6 py-20 md:px-12 md:py-28 xl:px-20"
       id="stack"
       aria-label="Technology stack"
     >
@@ -42,7 +42,7 @@ const Techs = () => {
               <span className="text-base font-medium tracking-tight text-white/75 transition-colors duration-300 group-hover:text-white">
                 {tech.label}
               </span>
-              <span className="h-1 w-1 shrink-0 rounded-full bg-white/15 transition-all duration-300 group-hover:bg-accent-sunset-start group-hover:shadow-[0_0_10px_var(--accent-glow)]" />
+              <span className="h-1 w-1 shrink-0 rounded-full bg-white/15 transition-[background-color,box-shadow] duration-300 group-hover:bg-accent-sunset-start group-hover:shadow-[0_0_10px_var(--accent-glow)]" />
             </motion.div>
           ))}
         </div>

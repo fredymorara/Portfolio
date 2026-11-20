@@ -12,7 +12,7 @@ const icons = [Linkedin, Mail];
 const Contact = () => {
   return (
     <section
-      className="relative overflow-hidden border-t border-white/10 px-6 py-20 md:px-12 md:py-28 xl:px-20"
+      className="relative overflow-hidden border-t border-white/10 bg-background/30 px-6 py-20 md:px-12 md:py-28 xl:px-20"
       id="contact"
       aria-label="Contact Fredrick"
     >
@@ -68,7 +68,7 @@ const Contact = () => {
                 <ArrowUpRight
                   size={22}
                   strokeWidth={1.4}
-                  className="shrink-0 text-white/40 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent-sunset-start"
+                  className="shrink-0 text-white/40 transition-[transform,color] duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent-sunset-start"
                 />
               </Link>
             );

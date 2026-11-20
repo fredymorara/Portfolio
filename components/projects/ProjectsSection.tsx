@@ -10,7 +10,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 const ProjectsSection = () => {
   return (
     <section
-      className="relative px-6 py-20 md:px-12 md:py-28 xl:px-20"
+      className="relative bg-background/30 px-6 py-20 md:px-12 md:py-28 xl:px-20"
       id="projects"
       aria-label="Selected projects"
     >

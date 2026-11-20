@@ -26,6 +26,8 @@ body {
     /* The sunset accent — the single source for every accent tint and glow. */
     --accent-sunset-start: 10 100% 59%;
     --accent-sunset-end: 333 73% 50%;
+    /* The shader's wave red, kept as a token so the still field can match it. */
+    --sunset-wave: 358 69% 55%;
     --accent-glow: hsl(var(--accent-sunset-start) / 0.8);
     --accent-glow-strong: hsl(var(--accent-sunset-start) / 0.9);
     --destructive: 0 84.2% 60.2%;
@@ -131,6 +133,14 @@ body {
   .text-link:hover > svg,
   .text-link:focus-visible > svg {
     transform: translate(2px, -2px);
+  }
+}
+
+/* Low-power / small-screen devices skip filter work entirely. Transforms and
+   opacity still animate on the compositor, so the reveal keeps its rhythm. */
+@media (max-width: 768px), (pointer: coarse) {
+  [data-motion-blur] {
+    filter: none !important;
   }
 }
 

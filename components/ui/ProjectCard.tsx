@@ -81,7 +81,7 @@ const ProjectCard = memo(function ProjectCard({
               alt={`${project.title} interface`}
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover object-top opacity-85 transition-all duration-700 ease-cinema group-hover:scale-[1.03] group-hover:opacity-100"
+              className="object-cover object-top opacity-85 transition-[transform,opacity] duration-700 ease-cinema group-hover:scale-[1.03] group-hover:opacity-100"
             />
           ) : (
             <div className="absolute inset-0 flex flex-col justify-between p-6 md:p-8">

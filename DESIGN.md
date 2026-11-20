@@ -105,6 +105,15 @@ A near-black ground carrying a single warm accent family.
 
 **The Legible Label Rule.** Silkscreen is for short measurements and labels only; it never drops below 12px and never carries a long technical string. Body-sized information stays in Outfit.
 
+## Motion
+
+Three layers: the drifting field, the kinetic name and one shared scroll reveal. Motion is a compositor concern, not a paint concern.
+
+### Named Rules
+**The Compositor Rule.** Every reveal and hover animates `transform` or `opacity` only. Blur is a small accent on capable screens and is disabled entirely below 768px or on coarse pointers; backdrop blur stays at the smallest useful radius. Hover transitions name their properties rather than using `transition-all`.
+
+**The Budget Rule.** The raymarched field is capped at 24fps and 32 steps at DPR 1, rendered at 0.4 resolution and upscaled by the browser, pauses when offscreen or hidden, and falls back to a still frame on reduced motion or constrained connections.
+
 ## Layout
 
 A single `max-w-[1400px]` container with `px-6` on phones, `md:px-12` on tablets and `xl:px-20` on wide screens. The hero fills `100svh` and centers its content between a fixed 72px navigation bar and a generous bottom gutter. Sections use `py-20` on small screens and `py-28` on medium and up; the same rhythm repeats throughout rather than varying per section.
@@ -128,7 +137,7 @@ Corners are square on every panel, row and navigation bar. The only round form i
 The only action vocabulary. A text label with a hairline that scales in from the left and a lucide arrow that shifts `-2px, 2px` on hover. Used for primary and secondary actions, project links and footer navigation. Default text is muted; hover is white. No filled pills, no background.
 
 ### Sunset field
-The original hero waves, promoted to a fixed layer behind every page. A raymarched plasma surface drifts on a slow current, red at the horizon and ember at the crests, with grain and pointer interaction disabled. Rendered by `GlobalBackground` at low detail and held back by one `bg-background/35` veil (with a bottom fade), so it reads as a dim sunset glow rather than a bright backdrop. Paused when the tab is hidden and rendered as a single still frame under `prefers-reduced-motion`. The continuous raymarch runs only on the home page and only on unconstrained connections; inner routes and `save-data` / 2G clients get a zero-cost CSS still of the same field.
+The original hero waves, promoted to a fixed layer behind every page. A raymarched plasma surface drifts on a slow current, red at the horizon and ember at the crests, with grain and pointer interaction disabled. Rendered by `GlobalBackground` at low detail and held back by one `bg-background/35` veil (with a bottom fade), so it reads as a dim sunset glow rather than a bright backdrop. The home hero lets the field through unshaded; each section after it carries a `bg-background/30` veil so its copy stays legible. Paused when the tab is hidden and rendered as a single still frame under `prefers-reduced-motion`. The continuous raymarch runs only on the home page and only on unconstrained connections; inner routes and `save-data` / 2G clients get a zero-cost CSS still of the same field.
 
 ### Hairline row
 The container for projects, certificates, capabilities and contact routes. A 1px top or bottom border, generous `py-7` to `py-16` padding, a small marker or label on the left, and the title and detail set opposite. Hover brightens the border and shifts the marker to sunset.
@@ -137,7 +146,7 @@ The container for projects, certificates, capabilities and contact routes. A 1px
 The hairline row used for degrees, nanodegrees, scholarships and certifications. Period and credential type are Silkscreen labels; the name is Outfit and links to a detail page when one exists. Only an in-progress item carries the accent marker, so the section keeps to the Sparse Light Rule. One shared list powers the home section and `/education`.
 
 ### Navigation
-A fixed full-width bar, 72px tall, `rgba(5,5,5,0.85)` with backdrop blur and a bottom hairline. Desktop links are Silkscreen labels with an underline that draws on hover. The mobile menu is a full-screen void overlay with focus trap and Escape handling.
+A fixed full-width bar, 72px tall, `rgba(5,5,5,0.95)` with a light backdrop blur and a bottom hairline. Desktop links are Silkscreen labels with an underline that draws on hover. The mobile menu is a full-screen void overlay with focus trap and Escape handling.
 
 ### Kinetic name
 The hero signature. `FREDRICK / MORARA` is split into characters that rise from `38%` with a `-38°` rotation and a 6px blur that resolves, staggered by 42ms per character. The rise is kept inside each word's clipping box so large type never reads as sliced on tablets. A rotating role line below it crossfades with a vertical blur every 3.2 seconds. Reduced motion replaces both with a plain fade.

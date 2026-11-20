@@ -152,6 +152,8 @@ interface GradientWavesProps {
   grainIntensity?: number;
   maxDpr?: number;
   fps?: number;
+  /** Render buffer scale — the canvas is always stretched to fill its box. */
+  resolutionScale?: number;
   className?: string;
 }
 
@@ -178,6 +180,7 @@ const GradientWaves = ({
   grainIntensity = 0.05,
   maxDpr = 2,
   fps = 60,
+  resolutionScale = 1,
   className = ''
 }: GradientWavesProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -239,9 +242,13 @@ const GradientWaves = ({
 
     const setSize = () => {
       const rect = container.getBoundingClientRect();
-      const w = Math.max(1, Math.floor(rect.width));
-      const h = Math.max(1, Math.floor(rect.height));
+      const w = Math.max(1, Math.floor(rect.width * resolutionScale));
+      const h = Math.max(1, Math.floor(rect.height * resolutionScale));
       renderer.setSize(w, h);
+      // ogl writes pixel dimensions into the style; stretch the smaller
+      // buffer back to the full container so the field still fills the page.
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
       const res = program.uniforms.iResolution.value;
       res[0] = gl.drawingBufferWidth;
       res[1] = gl.drawingBufferHeight;
@@ -357,7 +364,7 @@ const GradientWaves = ({
         loseContext.loseContext();
       }
     };
-  }, [maxDpr, fps, mouseInteraction]);
+  }, [maxDpr, fps, mouseInteraction, resolutionScale]);
 
   useEffect(() => {
     const container = containerRef.current;
