@@ -17,6 +17,16 @@ Fredrick Momanyi Morara is an early-career Full-Stack Developer and AI Engineer 
 
 ---
 
+## Education
+- **BSc in Information Technology** — Kabarak University (awaiting graduation, 18 December 2026)
+- **Future AWS Agent Engineer** — Udacity nanodegree (completed)
+- **AWS AI & ML Scholars** — AWS scholarship delivered with Udacity (2024)
+- **Artificial Intelligence Fundamentals** — DataCamp (15 May 2026): https://freddymorara.tech/certificates/ai-fundamentals-datacamp
+- **Associate AI Engineer for Developers** — DataCamp (14 Sep 2026): https://freddymorara.tech/certificates/ai-datacamp
+- Full detail: https://freddymorara.tech/education
+
+---
+
 ## Core Technical Skills
 - **Frontend**: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Zustand, Framer Motion, HTML5, Vanilla CSS
 - **Backend & APIs**: Node.js, NestJS 11, Express, REST APIs, GraphQL, Swagger / OpenAPI, Model Context Protocol (MCP)

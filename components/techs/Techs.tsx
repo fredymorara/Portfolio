@@ -1,65 +1,50 @@
 'use client';
 
-import { slugs, techs } from '@/constants/skills';
-import dynamic from 'next/dynamic';
-
-const IconCloud = dynamic(() => import('../ui/icon-cloud'), {
-  ssr: false,
-  loading: () => <div className="w-72 h-72 rounded-full border border-white/5 animate-pulse" />,
-});
+import { techs } from '@/constants/skills';
 import { motion } from 'framer-motion';
+
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 const Techs = () => {
   return (
-    <section className="relative flex flex-col items-center justify-center overflow-hidden px-6 py-16 md:py-24" id="stack" aria-label="Technology Stack">
-      <div className="relative z-10 w-full max-w-7xl">
-        <div className="mb-12 space-y-6 text-center flex flex-col items-center">
-          <h2 className="text-4xl font-medium tracking-tight md:text-6xl lg:text-7xl text-white/95">
-            The Stack
+    <section
+      className="relative border-t border-white/10 px-6 py-20 md:px-12 md:py-28 xl:px-20"
+      id="stack"
+      aria-label="Technology stack"
+    >
+      <div className="mx-auto grid w-full max-w-[1400px] gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-90px' }}
+          transition={{ duration: 0.7, ease: EASE }}
+          className="lg:sticky lg:top-32 lg:self-start"
+        >
+          <h2 className="text-4xl font-medium tracking-[-0.05em] text-white md:text-6xl">
+            The tools.
           </h2>
-          <p className="max-w-2xl text-lg text-white/70 md:text-xl">
-            The tools I&apos;ve worked with across real projects, covering web frameworks, AI libraries, cloud services, and databases.
+          <p className="mt-6 max-w-sm text-lg leading-relaxed text-white/60">
+            Frameworks, languages, cloud services and data stores I&apos;ve used on
+            real projects.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-24">
-          <motion.div 
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
-            className="flex flex-wrap items-center justify-center lg:justify-start gap-4 lg:w-1/2"
-          >
-            {techs.map((tech, index) => (
-              <motion.div
-                key={tech.label}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.4, delay: index * 0.03, ease: [0.32, 0.72, 0, 1] }}
-                className="group relative rounded-full border border-white/10 bg-card-bg px-6 py-3 transition-transform duration-500 ease-cinema hover:scale-105 hover:bg-white/5 active:scale-95"
-              >
-                <div 
-                  className="absolute inset-0 rounded-full opacity-0 mix-blend-overlay transition-opacity duration-500 group-hover:opacity-20 pointer-events-none"
-                  style={{ background: tech.bgColor }}
-                />
-                <span className="relative z-10 font-medium tracking-wide text-white/90">{tech.label}</span>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
-            className="hidden lg:flex relative items-center justify-center lg:w-1/2"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 blur-[100px] rounded-full pointer-events-none" />
-            <div className="relative z-10">
-              <IconCloud iconSlugs={slugs} />
-            </div>
-          </motion.div>
+        <div className="grid grid-cols-1 border-t border-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          {techs.map((tech, index) => (
+            <motion.div
+              key={tech.label}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.5, delay: (index % 3) * 0.05, ease: EASE }}
+              className="group flex items-center justify-between gap-4 border-b border-white/10 py-5 pr-4 sm:pr-6"
+            >
+              <span className="text-base font-medium tracking-tight text-white/75 transition-colors duration-300 group-hover:text-white">
+                {tech.label}
+              </span>
+              <span className="h-1 w-1 shrink-0 rounded-full bg-white/15 transition-all duration-300 group-hover:bg-accent-sunset-start group-hover:shadow-[0_0_10px_var(--accent-glow)]" />
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

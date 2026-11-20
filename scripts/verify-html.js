@@ -10,21 +10,16 @@ const linkTags = html.match(/<link[^>]+>/gi) || [];
 console.log('=== OpenGraph & Twitter Meta Tags ===');
 metaTags.filter(t => t.includes('og:') || t.includes('twitter:')).forEach(t => console.log(t));
 
-console.log('\n=== Icon & Manifest Links ===');
-linkTags.filter(t => t.includes('icon') || t.includes('manifest')).forEach(t => console.log(t));
+console.log('\n=== Icon Links ===');
+linkTags.filter(t => t.includes('icon')).forEach(t => console.log(t));
 
 console.log('\n=== Public Asset Verification ===');
 const publicDir = path.join(__dirname, '../public');
 const checkFiles = [
   'favicon.ico',
-  'icon.png',
   'icon.svg',
-  'apple-touch-icon.png',
-  'android-chrome-192x192.png',
-  'android-chrome-512x512.png',
   'opengraph-image.jpg',
   'opengraph-image.png',
-  'site.webmanifest',
 ];
 
 for (const file of checkFiles) {

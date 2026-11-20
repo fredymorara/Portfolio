@@ -1,132 +1,141 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowUpRight, FileText } from 'lucide-react';
-import { GithubIcon } from '@/components/ui/GithubIcon';
+import Image from 'next/image';
+import { ArrowUpRight, FileText, Github } from 'lucide-react';
 import { getProjectCategories, Project, ProjectCategory } from '@/constants/projects';
 import { motion } from 'framer-motion';
 import { memo } from 'react';
 
-interface ProjectCardProps {
-  project: Project;
-  index?: number;
-}
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 const CATEGORY_LABELS: Record<ProjectCategory, string> = {
-  web: 'Web Apps',
+  web: 'Web',
   ai: 'AI',
   cloud: 'Cloud',
-  fullstack: 'Full-Stack',
+  fullstack: 'Full-stack',
 };
 
-const ProjectActions = ({ project }: { project: Project }) => (
-  <div className="flex items-center gap-3 flex-wrap">
-    {project.links.live && (
-      <Link
-        href={project.links.live}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-white/80 transition-all duration-300 hover:border-transparent hover:bg-white hover:text-black active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
-      >
-        <ArrowUpRight size={14} />
-        <span>Live</span>
-      </Link>
-    )}
-    {project.links.github && (
-      <Link
-        href={project.links.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-white/80 transition-all duration-300 hover:border-white/40 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
-      >
-        <GithubIcon size={14} />
-        <span>GitHub</span>
-      </Link>
-    )}
-    {project.hasDocumentation && (
-      <Link
-        href={`/work/${project.slug}`}
-        className="flex min-h-11 items-center gap-2 rounded-full border border-accent-sunset-end/40 bg-accent-sunset-end/5 px-4 py-2 text-xs font-medium text-accent-sunset-end transition-all duration-300 hover:border-transparent hover:bg-accent-sunset-end hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
-      >
-        <FileText size={14} />
-        <span>Case study</span>
-      </Link>
-    )}
-  </div>
-);
+function ProjectActions({ project }: { project: Project }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+      {project.links.live && (
+        <a
+          href={project.links.live}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-link text-sm"
+        >
+          <span>Live site</span>
+          <ArrowUpRight size={16} strokeWidth={1.6} />
+        </a>
+      )}
+      {project.links.github && (
+        <a
+          href={project.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-link text-sm"
+        >
+          <span>Source</span>
+          <Github size={15} strokeWidth={1.6} />
+        </a>
+      )}
+      {project.hasDocumentation && (
+        <Link href={`/work/${project.slug}`} className="text-link text-sm">
+          <span>Case study</span>
+          <FileText size={15} strokeWidth={1.6} />
+        </Link>
+      )}
+    </div>
+  );
+}
 
-const ProjectCard = memo(function ProjectCard({ project, index = 0 }: ProjectCardProps) {
+const ProjectCard = memo(function ProjectCard({
+  project,
+  index = 0,
+  headingLevel = 'h3',
+}: {
+  project: Project;
+  index?: number;
+  /** h2 on the /work listing (no h2 section heading); h3 inside a home section. */
+  headingLevel?: 'h2' | 'h3';
+}) {
+  const flipped = index % 2 === 1;
   const documentationHref = project.hasDocumentation ? `/work/${project.slug}` : undefined;
+  const Heading = headingLevel;
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1], delay: (index % 4) * 0.05 }}
-      aria-label={`Project: ${project.title}`}
-      className="group relative flex flex-col lg:flex-row lg:items-start justify-between gap-8 py-8 md:py-12 border-b border-white/10 transition-all duration-700 bg-card-bg [content-visibility:auto] [contain-intrinsic-size:0_180px] hover:border-accent-sunset-end/20 hover:shadow-[0_4px_30px_rgba(221,36,118,0.05)] px-4 md:px-8"
+      transition={{ duration: 0.75, ease: EASE }}
+      className="group relative grid gap-8 border-t border-white/10 py-12 md:grid-cols-2 md:items-center md:gap-14 md:py-16"
     >
-      {/* Left: Date, Title */}
-      <div className="flex flex-col gap-3 lg:w-1/3">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="font-Silkscreen text-xs text-white/75 uppercase tracking-widest group-hover:text-accent-sunset-start transition-colors duration-500">
-            {project.date}
-          </span>
+      <div className={flipped ? 'md:order-2' : ''}>
+        <div className="relative aspect-[16/10] overflow-hidden border border-white/10 bg-card-bg">
+          {project.screenshot ? (
+            <Image
+              src={project.screenshot}
+              alt={`${project.title} interface`}
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover object-top opacity-85 transition-all duration-700 ease-cinema group-hover:scale-[1.03] group-hover:opacity-100"
+            />
+          ) : (
+            <div className="absolute inset-0 flex flex-col justify-between p-6 md:p-8">
+              <span className="font-Silkscreen text-xs uppercase tracking-[0.3em] text-white/60">
+                System / {project.category}
+              </span>
+              <span className="max-w-[12ch] text-2xl font-medium leading-tight tracking-tight text-white/85 md:text-4xl">
+                {project.title}
+              </span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-accent-sunset-start via-accent-sunset-end to-transparent"
+              />
+            </div>
+          )}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent opacity-70"
+          />
+        </div>
+      </div>
+
+      <div className={flipped ? 'md:order-1' : ''}>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-Silkscreen text-xs uppercase tracking-[0.2em] text-white/50">
+          <span>{project.date}</span>
+          <span className="h-1 w-1 rounded-full bg-accent-sunset-start" />
           {getProjectCategories(project).map((category) => (
-            <span key={category} className="rounded-md border border-accent-sunset-end/30 bg-accent-sunset-end/10 px-2.5 py-1 font-Silkscreen text-[10px] uppercase tracking-wider text-accent-sunset-end">
-              {CATEGORY_LABELS[category]}
-            </span>
+            <span key={category}>{CATEGORY_LABELS[category]}</span>
           ))}
         </div>
-        <h3 className="text-2xl md:text-4xl font-medium tracking-tight text-white/95 group-hover:text-white transition-colors duration-500">
+
+        <Heading className="mt-5 text-3xl font-medium leading-tight tracking-tight text-white md:text-5xl">
           {documentationHref ? (
             <Link
               href={documentationHref}
-              className="inline-flex items-center gap-2 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start rounded-md"
+              className="transition-colors duration-300 hover:text-accent-sunset-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
             >
-              <span>{project.title}</span>
-            </Link>
-          ) : project.links.live ? (
-            <Link
-              href={project.links.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start rounded-md"
-            >
-              <span>{project.title}</span>
+              {project.title}
             </Link>
           ) : (
             project.title
           )}
-        </h3>
-        <span className="text-sm text-white/70 leading-relaxed">{project.subtitle}</span>
-
-        {/* Action links for desktop */}
-        <div className="hidden lg:block mt-6">
-          <ProjectActions project={project} />
-        </div>
-      </div>
-
-      {/* Right: Description + Stack */}
-      <div className="flex flex-col gap-5 lg:w-1/2">
-        <p className="text-white/80 text-base leading-relaxed group-hover:text-white/95 transition-colors duration-500">
+        </Heading>
+        <p className="mt-2 text-base text-white/55 text-pretty">{project.subtitle}</p>
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 text-pretty">
           {project.description}
         </p>
 
-        <div className="flex flex-wrap gap-2">
-          {project.stack.map((tech) => (
-            <span
-              key={tech}
-              className="px-3 py-1 text-[10px] uppercase font-Silkscreen tracking-wider text-white/75 bg-white/5 rounded-md border border-white/10 group-hover:border-white/20 transition-colors duration-500"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
+        {/* A stack list is prose, not a label: Outfit body at 14px, never stretched Silkscreen. */}
+        <p className="mt-6 text-sm leading-relaxed text-white/60 text-pretty">
+          {project.stack.join(' · ')}
+        </p>
 
-        {/* Action links for mobile */}
-        <div className="block lg:hidden mt-2">
+        <div className="mt-8">
           <ProjectActions project={project} />
         </div>
       </div>

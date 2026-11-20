@@ -6,17 +6,18 @@ import { Outfit, Silkscreen } from 'next/font/google';
 import './globals.css';
 import NavBar from '@/components/layout/NavBar';
 import Footer from '@/components/layout/Footer';
+import GlobalBackground from '@/components/ui/GlobalBackground';
 
 const outfit = Outfit({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600'],
   display: 'swap',
   variable: '--font-outfit',
 });
 
 const silkscreen = Silkscreen({
   subsets: ['latin'],
-  weight: ['400', '700'],
+  weight: ['400'],
   display: 'swap',
   variable: '--font-silkscreen',
 });
@@ -34,7 +35,6 @@ export const metadata: Metadata = {
   description: siteDescription,
   creator: 'Fredrick Momanyi Morara',
   publisher: 'Fredrick Momanyi Morara',
-  applicationName: 'Fredrick Momanyi Morara Portfolio',
   alternates: {
     canonical: siteUrl,
   },
@@ -96,15 +96,11 @@ export const metadata: Metadata = {
     'Microsoft Azure Certified',
     'Kenya Software Developer for Hire',
   ],
-  manifest: '/site.webmanifest',
+  // Plain browser favicons only — no manifest, install icons or app metadata.
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
-      { url: '/icon.png', sizes: '32x32', type: 'image/png' },
       { url: '/icon.svg', type: 'image/svg+xml' },
-    ],
-    apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ],
     shortcut: ['/favicon.ico'],
   },
@@ -434,20 +430,15 @@ export default function RootLayout({
       </head>
       <body className={`${outfit.variable} ${silkscreen.variable} relative antialiased bg-background text-white/90`}>
         <MotionProvider>
-          {/* Global Background Elements */}
-          <div 
-            className="fixed inset-0 -z-30 opacity-40 mix-blend-screen bg-cover bg-center pointer-events-none"
-            style={{ backgroundImage: `url('/bg-img.png')` }}
-          />
-          <div className="fixed inset-0 -z-30 bg-background/70 pointer-events-none" />
+          {/* The original sunset field, now behind every page. */}
+          <GlobalBackground />
 
           <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:text-black focus:px-4 focus:py-2 focus:rounded-md">
             Skip to main content
           </a>
           <NavBar />
-          <main id="main-content">{children}</main>
+          <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />
-          <div className="pointer-events-none fixed inset-0 -z-40 bg-[url('/noise.png')] opacity-[0.03] mix-blend-overlay" />
         </MotionProvider>
       </body>
     </html>

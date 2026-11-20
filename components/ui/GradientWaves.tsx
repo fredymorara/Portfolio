@@ -10,7 +10,7 @@ const hexToRgb = (hex: string) => {
 };
 
 const detailToSteps = (detail: string) => {
-  if (detail === 'low') return 40.0;
+  if (detail === 'low') return 32.0;
   if (detail === 'high') return 110.0;
   return 70.0;
 };
@@ -150,6 +150,8 @@ interface GradientWavesProps {
   parallaxStrength?: number;
   grain?: boolean;
   grainIntensity?: number;
+  maxDpr?: number;
+  fps?: number;
   className?: string;
 }
 
@@ -174,6 +176,8 @@ const GradientWaves = ({
   parallaxStrength = 0.5,
   grain = true,
   grainIntensity = 0.05,
+  maxDpr = 2,
+  fps = 60,
   className = ''
 }: GradientWavesProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -188,7 +192,7 @@ const GradientWaves = ({
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,
-      dpr: typeof window !== 'undefined' && window.innerWidth < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 2)
+      dpr: typeof window !== 'undefined' && window.innerWidth < 768 ? 1 : Math.min(window.devicePixelRatio || 1, maxDpr)
     });
 
     const gl = renderer.gl;
@@ -260,18 +264,28 @@ const GradientWaves = ({
       targetMouse[0] = 0.5;
       targetMouse[1] = 0.5;
     };
-    canvas.addEventListener('pointermove', onPointerMove);
-    canvas.addEventListener('pointerleave', onPointerLeave);
+    // No listeners when interaction is off — the global field never uses them.
+    if (mouseInteraction) {
+      canvas.addEventListener('pointermove', onPointerMove);
+      canvas.addEventListener('pointerleave', onPointerLeave);
+    }
 
     let raf = 0;
     let isVisible = true;
     let isPageVisible = !document.hidden;
+    let lastRender = 0;
+    const frameInterval = 1000 / Math.max(1, fps);
     const t0 = performance.now();
 
     const motionQuery = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     let prefersReducedMotion = motionQuery ? motionQuery.matches : false;
 
     const loop = (t: number) => {
+      raf = requestAnimationFrame(loop);
+      // Throttle the expensive raymarch; the field drifts slowly, so a lower
+      // frame rate is invisible but far kinder to the GPU (and to HMR).
+      if (t - lastRender < frameInterval) return;
+      lastRender = t;
       program.uniforms.iTime.value = (t - t0) * 0.001;
       const tx = enableMouseRef.current ? targetMouse[0] : 0.5;
       const ty = enableMouseRef.current ? targetMouse[1] : 0.5;
@@ -280,7 +294,6 @@ const GradientWaves = ({
       program.uniforms.uMouse.value[0] = currentMouse[0];
       program.uniforms.uMouse.value[1] = currentMouse[1];
       renderer.render({ scene: mesh });
-      raf = requestAnimationFrame(loop);
     };
 
     const tryStart = () => {
@@ -344,7 +357,7 @@ const GradientWaves = ({
         loseContext.loseContext();
       }
     };
-  }, []);
+  }, [maxDpr, fps, mouseInteraction]);
 
   useEffect(() => {
     const container = containerRef.current;

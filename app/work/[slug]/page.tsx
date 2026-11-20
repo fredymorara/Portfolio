@@ -1,8 +1,7 @@
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import { GithubIcon } from '@/components/ui/GithubIcon';
+import { ArrowLeft, ArrowUpRight, Github } from 'lucide-react';
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
@@ -161,7 +160,7 @@ export default async function ProjectDocPage({
   };
 
   return (
-    <main className="min-h-screen px-6 pt-32 pb-16 text-white md:px-12 md:py-24 xl:px-20">
+    <div className="min-h-screen mx-auto w-full max-w-[1400px] px-6 pb-16 pt-28 text-white md:px-12 md:pb-24 md:pt-36 xl:px-20">
       {/* Schema.org Structured Data */}
       <script
         type="application/ld+json"
@@ -170,49 +169,39 @@ export default async function ProjectDocPage({
 
       <div className="w-full">
         {/* Back nav */}
-        <Link
-          href="/work"
-          className="mb-12 hidden items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/80 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start md:inline-flex md:mb-16"
-        >
-          <ArrowLeft size={14} />
+        <Link href="/work" className="text-link mb-12 md:mb-16">
           <span>Back to Projects</span>
+          <ArrowLeft size={16} strokeWidth={1.6} />
         </Link>
 
         {/* Project header */}
         <header className="mb-16 pb-12 border-b border-white/10">
           <div className="mb-4">
-            <span className="font-Silkscreen text-xs text-white/70 uppercase tracking-widest">
+            <span className="font-Silkscreen text-xs uppercase tracking-[0.2em] text-white/60">
               {project.date}
             </span>
           </div>
-          <h1 className="text-4xl font-medium tracking-tight text-white/95 mb-4 sm:text-5xl md:text-7xl">
+          <h1 className="mb-4 text-5xl font-medium tracking-[-0.05em] text-white md:text-7xl">
             {project.title}
           </h1>
-          <p className="text-xl text-white/70 mb-10 leading-relaxed">{project.subtitle}</p>
+          <p className="mb-10 text-lg leading-relaxed text-white/60 text-pretty">{project.subtitle}</p>
 
-          {/* Stack */}
-          <div className="flex flex-wrap gap-2 mb-10">
-            {project.stack.map((tech) => (
-              <span
-                key={tech}
-                className="px-3 py-1 text-[10px] uppercase font-Silkscreen tracking-wider text-white/75 bg-white/5 rounded-md border border-white/10"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
+          {/* Stack — a prose list in Outfit, not a stretched Silkscreen label. */}
+          <p className="mb-10 text-sm leading-relaxed text-white/60 text-pretty">
+            {project.stack.join(' · ')}
+          </p>
 
           {/* Links row */}
-          <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
             {project.links.live && (
               <Link
                 href={project.links.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition-opacity duration-300 hover:opacity-85 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
+                className="text-link"
               >
-                <ArrowUpRight size={15} />
                 <span>View live</span>
+                <ArrowUpRight size={16} strokeWidth={1.6} />
               </Link>
             )}
             {project.links.github && (
@@ -220,10 +209,10 @@ export default async function ProjectDocPage({
                 href={project.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-white/80 transition-all duration-300 hover:border-white/40 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
+                className="text-link"
               >
-                <GithubIcon size={15} />
                 <span>GitHub</span>
+                <Github size={16} strokeWidth={1.6} />
               </Link>
             )}
           </div>
@@ -231,35 +220,31 @@ export default async function ProjectDocPage({
 
         {/* MDX documentation */}
         {mdxContent ? (
-          <article className="bg-card-bg p-5 sm:p-8 md:p-12 lg:p-16 rounded-2xl sm:rounded-3xl border border-white/10 shadow-[0_4px_30px_rgba(221,36,118,0.03)] prose prose-invert prose-lg max-w-none 
-            prose-headings:font-medium prose-headings:tracking-tight prose-headings:text-white/90
-            prose-p:text-white/80 prose-p:leading-relaxed
-            prose-a:text-accent-sunset-end prose-a:no-underline hover:prose-a:underline
-            prose-strong:text-white/95 prose-strong:font-medium
-            prose-code:text-accent-sunset-start prose-code:bg-white/5 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-code:before:content-none prose-code:after:content-none
-            prose-pre:bg-black/40 prose-pre:overflow-x-auto prose-pre:border prose-pre:border-white/10 prose-pre:rounded-xl
-            prose-img:rounded-xl prose-img:border prose-img:border-white/10
-            prose-ul:text-white/80 prose-li:marker:text-white/40">
+          <article className="border-t border-white/10 pt-12 prose prose-invert prose-lg max-w-[70ch]
+            prose-headings:font-medium prose-headings:tracking-tight prose-headings:text-white prose-headings:text-balance
+            prose-p:text-white/60 prose-p:leading-relaxed prose-p:text-pretty
+            prose-blockquote:font-Outfit prose-blockquote:not-italic prose-blockquote:border-l-accent-sunset-start prose-blockquote:text-white/60
+            prose-a:text-accent-sunset-start prose-a:no-underline hover:prose-a:underline
+            prose-strong:text-white prose-strong:font-medium
+            prose-code:text-accent-sunset-start prose-code:before:content-none prose-code:after:content-none
+            prose-ul:text-white/60 prose-li:marker:text-white/40 [&_li]:text-pretty">
             <MDXRemote source={mdxContent} components={mdxComponents} />
           </article>
         ) : (
-          <div className="py-24 text-center">
-            <p className="text-white/60 text-lg mb-4">Documentation coming soon.</p>
-            <p className="text-white/40 text-sm">Check the GitHub repo or live link above in the meantime.</p>
+          <div className="border-t border-white/10 py-12 text-center">
+            <p className="mb-4 text-lg text-white/60">Documentation coming soon.</p>
+            <p className="text-white/60">Check the GitHub repo or live link above in the meantime.</p>
           </div>
         )}
 
         {/* Footer nav */}
         <div className="mt-24 pt-12 border-t border-white/10">
-          <Link
-            href="/work"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/80 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
-          >
-            <ArrowLeft size={14} />
+          <Link href="/work" className="text-link">
             <span>Back to Projects</span>
+            <ArrowLeft size={16} strokeWidth={1.6} />
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

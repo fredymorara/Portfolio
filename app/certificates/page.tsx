@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { Certification, getPrioritizedCertifications } from '@/constants/certifications';
 import FilterTabs from '@/components/ui/FilterTabs';
 
@@ -45,27 +45,24 @@ export default function CertificatesPage() {
   };
 
   return (
-    <main className="min-h-screen px-6 pt-32 pb-16 text-white md:px-12 md:py-24 xl:px-20">
+    <div className="mx-auto min-h-screen w-full max-w-[1400px] px-6 pb-16 pt-28 md:px-12 md:pb-24 md:pt-36 xl:px-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="w-full">
         {/* Back nav */}
-        <Link
-          href="/"
-          className="mb-12 hidden items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/80 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start md:inline-flex md:mb-16"
-        >
-          <ArrowLeft size={14} />
+        <Link href="/" className="text-link mb-12 md:mb-16">
           <span>Home</span>
+          <ArrowLeft size={16} strokeWidth={1.6} />
         </Link>
 
         {/* Header */}
         <div className="mb-12 max-w-3xl space-y-6 md:mb-16">
-          <h1 className="text-5xl md:text-7xl font-medium tracking-tight text-white/95">
+          <h1 className="text-5xl md:text-7xl font-medium tracking-[-0.05em] text-white">
             Certificates
           </h1>
-          <p className="max-w-2xl text-lg text-white/70">
+          <p className="max-w-2xl text-lg leading-relaxed text-white/60 text-pretty">
             Alongside building, I&apos;ve been studying systematically, covering AI fundamentals, cloud infrastructure, and software engineering across Google, Microsoft, AWS, and DataCamp.
           </p>
         </div>
@@ -76,7 +73,11 @@ export default function CertificatesPage() {
         </div>
 
         {/* Count */}
-        <p className="text-sm text-white/70 mb-8 font-Silkscreen uppercase tracking-widest">
+        <p
+          aria-live="polite"
+          aria-atomic="true"
+          className="mb-8 font-Silkscreen text-xs uppercase tracking-[0.2em] text-white/60"
+        >
           {filtered.length} certificate{filtered.length !== 1 ? 's' : ''}
         </p>
 
@@ -84,13 +85,6 @@ export default function CertificatesPage() {
         {filtered.length > 0 ? (
           <div className="divide-y divide-white/10">
             {filtered.map((cert) => {
-              const catStyles = {
-                ai: 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10',
-                cloud: 'text-sky-300 border-sky-500/30 bg-sky-500/10',
-                fullstack: 'text-accent-sunset-end border-accent-sunset-end/30 bg-accent-sunset-end/10',
-                fundamentals: 'text-white/75 border-white/15 bg-white/5',
-              }[cert.category] || 'text-white/75 border-white/15 bg-white/5';
-
               const catName = {
                 ai: 'AI & ML',
                 cloud: 'Cloud',
@@ -106,56 +100,61 @@ export default function CertificatesPage() {
                 >
                   <div className="flex items-center gap-4">
                     <div className="flex flex-col gap-1.5">
-                      <h2 className="text-lg font-medium text-white/90 group-hover:text-white transition-colors duration-300">
+                      <h2 className="text-lg font-medium text-white/90 transition-colors duration-300 group-hover:text-white">
                         {cert.slug ? (
                           <Link
                             href={`/certificates/${cert.slug}`}
-                            className="inline-flex items-center gap-2 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start rounded-md"
+                            className="text-link"
                           >
                             <span>{cert.title}</span>
+                            <ArrowUpRight size={16} strokeWidth={1.6} />
                           </Link>
                         ) : cert.link ? (
                           <Link
                             href={cert.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start rounded-md"
+                            className="text-link"
                           >
                             <span>{cert.title}</span>
+                            <ArrowUpRight size={16} strokeWidth={1.6} />
                           </Link>
                         ) : (
                           cert.title
                         )}
                       </h2>
                       <div className="flex items-center gap-3">
-                        <span className="text-sm text-white/70">{cert.issuer}</span>
+                        <span className="text-white/60">{cert.issuer}</span>
                         <span className="text-white/30" aria-hidden="true">·</span>
-                        <span className="text-xs font-Silkscreen text-white/65 uppercase tracking-widest">{cert.date}</span>
+                        <span className="font-Silkscreen text-xs uppercase tracking-[0.2em] text-white/60">
+                          {cert.date}
+                        </span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 shrink-0">
-                    <span className={`px-2.5 py-1 rounded-md text-[10px] font-Silkscreen uppercase tracking-wider border ${catStyles}`}>
+                  <div className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-4">
+                    <span className="font-Silkscreen text-xs uppercase tracking-[0.2em] text-white/60">
                       {catName}
                     </span>
                     {cert.slug ? (
                       <>
                         <Link
                           href={`/certificates/${cert.slug}`}
-                          className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs text-white/80 transition-all duration-300 hover:border-white/40 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
+                          className="text-link"
                         >
                           <span>Details</span>
+                          <ArrowUpRight size={16} strokeWidth={1.6} />
                         </Link>
                         {cert.link && (
                           <Link
                             href={cert.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs text-white/80 transition-all duration-300 hover:border-white/40 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
+                            className="text-link"
                           >
-                            <ExternalLink size={12} />
                             <span>Verify</span>
+                            <ExternalLink size={16} strokeWidth={1.6} />
                           </Link>
                         )}
                       </>
@@ -164,10 +163,10 @@ export default function CertificatesPage() {
                         href={cert.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs text-white/80 transition-all duration-300 hover:border-white/40 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
+                        className="text-link"
                       >
-                        <ExternalLink size={12} />
                         <span>View</span>
+                        <ExternalLink size={16} strokeWidth={1.6} />
                       </Link>
                     ) : null}
                   </div>
@@ -176,11 +175,11 @@ export default function CertificatesPage() {
             })}
           </div>
         ) : (
-          <p className="py-24 text-center text-lg text-white/60">
+          <p className="border-t border-white/10 py-12 text-center text-lg leading-relaxed text-white/60">
             No certificates in this category yet.
           </p>
         )}
       </div>
-    </main>
+    </div>
   );
 }

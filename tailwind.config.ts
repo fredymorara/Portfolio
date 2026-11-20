@@ -15,10 +15,10 @@ export default {
     },
     extend: {
       colors: {
-        background: '#050505',
-        'card-bg': '#0A0A0A',
-        'accent-sunset-start': '#FF512F',
-        'accent-sunset-end': '#DD2476',
+        background: 'hsl(var(--background) / <alpha-value>)',
+        'card-bg': 'hsl(var(--card) / <alpha-value>)',
+        'accent-sunset-start': 'hsl(var(--accent-sunset-start) / <alpha-value>)',
+        'accent-sunset-end': 'hsl(var(--accent-sunset-end) / <alpha-value>)',
         foreground: 'hsl(var(--foreground))',
         card: {
           DEFAULT: 'hsl(var(--card))',
@@ -55,9 +55,6 @@ export default {
       fontFamily: {
         Outfit: ['var(--font-outfit)'],
         Silkscreen: ['var(--font-silkscreen)'],
-      },
-      backgroundImage: {
-        main: 'url("/bg-img.png")',
       },
       borderRadius: {
         lg: 'var(--radius)',

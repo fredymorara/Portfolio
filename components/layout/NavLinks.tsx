@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { mainNavLinks } from '@/constants/navigation';
 
 interface NavLinksProps {
   isMobile?: boolean;
@@ -6,24 +7,28 @@ interface NavLinksProps {
 }
 
 const NavLinks = ({ isMobile, onLinkClick }: NavLinksProps) => {
-  const cls = `transition-all duration-200 p-2 rounded-md active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start ${
-    isMobile
-      ? 'hover:text-accent-sunset-end text-white/80 active:text-accent-sunset-start'
-      : 'text-white/70 hover:text-white md:-m-2'
-  }`;
-  const containerCls = `flex ${
-    isMobile
-      ? 'flex-col gap-10 text-4xl font-medium tracking-tight text-white/80'
-      : 'flex-col md:flex-row gap-6 md:gap-8 font-medium text-xs uppercase tracking-widest text-white/70'
-  } items-center`;
-
   return (
-    <nav aria-label="Main navigation" className={containerCls}>
-      <Link onClick={onLinkClick} className={cls} href="/work">Projects</Link>
-      <Link onClick={onLinkClick} className={cls} href="/#stack">Stack</Link>
-      <Link onClick={onLinkClick} className={cls} href="/certificates">Certificates</Link>
-      <Link onClick={onLinkClick} className={cls} href="/#about">About</Link>
-      <Link onClick={onLinkClick} className={cls} href="/#contact">Contact</Link>
+    <nav
+      aria-label="Main navigation"
+      className={`flex items-center ${isMobile ? 'flex-col gap-7 text-left' : 'gap-6 xl:gap-8'}`}
+    >
+      {mainNavLinks.map((link) => (
+        <Link
+          key={link.label}
+          onClick={onLinkClick}
+          href={link.href}
+          className={
+            isMobile
+              ? 'text-3xl font-medium tracking-tight text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start'
+              : 'group relative py-2 font-Silkscreen text-xs uppercase tracking-[0.18em] text-white/55 transition-colors duration-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start'
+          }
+        >
+          {link.label}
+          {!isMobile && (
+            <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-accent-sunset-start transition-transform duration-500 ease-cinema group-hover:scale-x-100" />
+          )}
+        </Link>
+      ))}
     </nav>
   );
 };

@@ -140,7 +140,7 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
   };
 
   return (
-    <main className="min-h-screen px-6 pt-32 pb-16 text-white md:px-12 md:py-24 xl:px-20">
+    <div className="mx-auto min-h-screen w-full max-w-[1400px] px-6 pb-16 pt-28 md:px-12 md:pb-24 md:pt-36 xl:px-20">
       {/* Schema.org Structured Data */}
       <script
         type="application/ld+json"
@@ -148,57 +148,56 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
       />
 
       <div className="w-full">
-        <Link
-          href="/certificates"
-          className="mb-12 hidden items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/80 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start md:inline-flex md:mb-16"
-        >
-          <ArrowLeft size={14} />
+        <Link href="/certificates" className="text-link mb-12 md:mb-16">
           <span>Back to Certificates</span>
+          <ArrowLeft size={16} strokeWidth={1.6} />
         </Link>
 
-        <div className="mb-12 flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8 border-b border-white/10">
+        <div className="mb-12 flex flex-col justify-between gap-8 border-b border-white/10 pb-8 md:flex-row md:items-center">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <span className="text-sm font-medium text-white/70">{cert.issuer}</span>
+              <span className="text-white/60">{cert.issuer}</span>
               <span className="text-white/30" aria-hidden="true">·</span>
-              <span className="text-xs font-Silkscreen text-white/65 uppercase tracking-widest">{cert.date}</span>
+              <span className="font-Silkscreen text-xs uppercase tracking-[0.2em] text-white/60">
+                {cert.date}
+              </span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-medium tracking-tight text-white/95">
+            <h1 className="text-5xl md:text-7xl font-medium tracking-[-0.05em] text-white text-balance">
               {cert.title}
             </h1>
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
               {cert.link && (
                 <Link
                   href={cert.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-white/80 transition-all duration-300 hover:border-white/40 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
+                  className="text-link"
                 >
-                  <ExternalLink size={14} />
                   <span>Verify on {cert.issuer}</span>
+                  <ExternalLink size={16} strokeWidth={1.6} />
                 </Link>
               )}
               {cert.downloadUrl && (
                 <a
                   href={safeUrl(cert.downloadUrl)}
                   download
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-white/80 transition-all duration-300 hover:border-white/40 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
+                  className="text-link"
                 >
-                  <Download size={14} />
                   <span>Download Certificate (PDF)</span>
+                  <Download size={16} strokeWidth={1.6} />
                 </a>
               )}
             </div>
           </div>
 
           {cert.badge && (
-            <div className="shrink-0 h-24 w-24 md:h-28 md:w-28 rounded-2xl bg-white/5 overflow-hidden border border-white/10 p-2 flex items-center justify-center shadow-lg">
+            <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden border border-white/10 p-2 md:h-28 md:w-28">
               <Image
                 src={safeUrl(cert.badge)}
                 alt={`${cert.title} badge`}
                 width={112}
                 height={112}
-                className="h-full w-full object-contain rounded-xl"
+                className="h-full w-full object-contain"
               />
             </div>
           )}
@@ -206,7 +205,7 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
 
         <div className={`grid gap-10 ${cert.badges && cert.badges.length > 0 ? 'lg:grid-cols-[minmax(0,1.35fr)_minmax(20rem,0.65fr)] lg:items-start' : ''}`}>
           {cert.pdfUrl && (
-            <div className={`relative rounded-xl border border-white/10 overflow-hidden bg-white/5 w-full ${cert.pdfUrl.endsWith('.pdf') ? 'aspect-[4/3] md:aspect-[16/9]' : ''}`}>
+            <div className={`relative w-full overflow-hidden border border-white/10 ${cert.pdfUrl.endsWith('.pdf') ? 'aspect-[4/3] md:aspect-[16/9]' : ''}`}>
               {cert.pdfUrl.endsWith('.pdf') ? (
                 <iframe
                   src={`${safeUrl(cert.pdfUrl)}#toolbar=0&view=FitH`}
@@ -220,7 +219,7 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
                     alt={`${cert.title} Certificate`}
                     width={1200}
                     height={800}
-                    className="w-full h-auto block rounded-xl"
+                    className="w-full h-auto block"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-black/20" aria-hidden="true" />
                 </div>
@@ -230,22 +229,24 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
 
           {cert.badges && cert.badges.length > 0 && (
             <div>
-              <h2 className="mb-6 text-2xl font-medium text-white/90">Courses completed for this certificate</h2>
-              <div className="flex flex-col gap-3">
+              <h2 className="mb-6 text-3xl font-medium tracking-[-0.05em] text-white">
+                Courses completed for this certificate
+              </h2>
+              <div className="flex flex-col">
                 {cert.badges.map((badge, idx) => (
-                  <div key={idx} className="group flex flex-col justify-between gap-4 rounded-xl border border-white/10 bg-card-bg px-6 py-4 transition-colors hover:border-white/20 sm:flex-row sm:items-center">
-                    <span className="text-white/80 transition-colors group-hover:text-white">
+                  <div key={idx} className="group flex flex-col justify-between gap-4 border-b border-white/10 py-5 sm:flex-row sm:items-center">
+                    <span className="text-white/85 transition-colors group-hover:text-white">
                       {badge.title}
                     </span>
-                    <div className="flex shrink-0 items-center gap-2">
+                    <div className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-3">
                       {badge.downloadUrl && (
                         <a
                           href={safeUrl(badge.downloadUrl)}
                           download
-                          className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/70 transition-all duration-300 hover:border-white/40 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
+                          className="text-link"
                         >
-                          <Download size={12} />
                           <span>Download</span>
+                          <Download size={16} strokeWidth={1.6} />
                         </a>
                       )}
                       {badge.link && (
@@ -253,10 +254,10 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
                           href={badge.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/70 transition-all duration-300 hover:border-white/40 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
+                          className="text-link"
                         >
-                          <ExternalLink size={12} />
                           <span>Verify</span>
+                          <ExternalLink size={16} strokeWidth={1.6} />
                         </Link>
                       )}
                     </div>
@@ -269,15 +270,12 @@ export default async function CredentialDetail({ params }: { params: Promise<{ s
         </div>
 
         <div className="mt-24 border-t border-white/10 pt-12">
-          <Link
-            href="/certificates"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/80 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
-          >
-            <ArrowLeft size={14} />
+          <Link href="/certificates" className="text-link">
             <span>Back to Certificates</span>
+            <ArrowLeft size={16} strokeWidth={1.6} />
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

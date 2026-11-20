@@ -2,27 +2,22 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Logo from './Logo';
-import NavIcons from './NavIcons';
 import NavLinks from './NavLinks';
+import NavIcons from './NavIcons';
 import { Menu, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 
 const NavBar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const previousOverflow = useRef<string | null>(null);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const handleYScroll = () => {
-      setIsScrolled(window.scrollY > 30);
-    };
-    window.addEventListener('scroll', handleYScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleYScroll);
-    };
-  }, []);
+  // Both the page links and the social links in the dropdown close it the same way.
+  const closeMenu = () => {
+    setIsMobileMenuOpen(false);
+    toggleBtnRef.current?.focus();
+  };
 
   useEffect(() => {
     if (isMobileMenuOpen) {
@@ -41,7 +36,6 @@ const NavBar = () => {
     };
   }, [isMobileMenuOpen]);
 
-  // Handle Escape key and focus trap for mobile dialog
   useEffect(() => {
     if (!isMobileMenuOpen) return;
 
@@ -54,9 +48,15 @@ const NavBar = () => {
       }
 
       if (e.key === 'Tab' && dialogRef.current) {
-        const focusableElements = dialogRef.current.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        const dialogFocusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
         );
+        // The toggle doubles as the Close button while the menu is open, so it
+        // must be part of the trap for keyboard users.
+        const toggle = toggleBtnRef.current;
+        const focusableElements = toggle ? [toggle, ...dialogFocusable] : dialogFocusable;
         if (focusableElements.length === 0) return;
 
         const firstElement = focusableElements[0];
@@ -78,22 +78,20 @@ const NavBar = () => {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-6 z-50 flex justify-center pointer-events-none px-4">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-background/85 backdrop-blur-xl">
         <motion.div
-          initial={{ y: -20, opacity: 0 }}
+          initial={{ y: -16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
-          className={`pointer-events-auto flex items-center justify-between rounded-full border border-white/10 bg-card-bg/75 px-6 py-3 transition-all duration-700 ease-cinema backdrop-blur-2xl ${
-            isScrolled ? 'w-full md:w-max md:px-8 shadow-[0_4px_30px_rgba(221,36,118,0.15)] border-accent-sunset-end/20' : 'w-full md:w-max'
-          } gap-8 lg:gap-16`}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto flex h-[72px] w-full max-w-[1400px] items-center justify-between gap-6 px-6 md:px-12 lg:gap-8 xl:px-20"
         >
           <Logo />
 
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <NavLinks />
           </div>
 
-          <div className="hidden md:block">
+          <div className="hidden items-center gap-7 lg:flex">
             <NavIcons />
           </div>
 
@@ -104,9 +102,9 @@ const NavBar = () => {
             aria-label={isMobileMenuOpen ? 'Close mobile menu' : 'Open mobile menu'}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu-dialog"
-            className="flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-full bg-white/5 text-white/80 transition-all duration-300 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start md:hidden"
+            className="flex h-11 w-11 items-center justify-center text-white/70 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start lg:hidden"
           >
-            {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </motion.div>
       </header>
@@ -122,16 +120,13 @@ const NavBar = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
-            className="fixed inset-0 z-40 flex flex-col items-center justify-center bg-background/95 backdrop-blur-3xl"
+            transition={{ duration: 0.3 }}
+            className="fixed inset-x-0 bottom-0 top-[72px] z-40 flex flex-col items-center overflow-y-auto bg-background/98 backdrop-blur-2xl"
           >
-            <div className="flex flex-col items-center gap-12 mt-10">
-              <NavLinks isMobile={true} onLinkClick={() => {
-                setIsMobileMenuOpen(false);
-                toggleBtnRef.current?.focus();
-              }} />
+            <div className="my-auto flex flex-col items-center gap-10 px-6 py-8">
+              <NavLinks isMobile={true} onLinkClick={closeMenu} />
               <div className="h-px w-24 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-              <NavIcons isMobile={true} />
+              <NavIcons isMobile={true} onLinkClick={closeMenu} />
             </div>
           </motion.div>
         )}

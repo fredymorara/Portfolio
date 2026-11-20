@@ -45,27 +45,24 @@ export default function WorkPage() {
   };
 
   return (
-    <main className="min-h-screen px-6 pt-32 pb-16 text-white md:px-12 md:py-24 xl:px-20">
+    <div className="min-h-screen mx-auto w-full max-w-[1400px] px-6 pb-16 pt-28 text-white md:px-12 md:pb-24 md:pt-36 xl:px-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="w-full">
         {/* Back nav */}
-        <Link
-          href="/"
-          className="mb-12 hidden items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/80 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start md:inline-flex md:mb-16"
-        >
-          <ArrowLeft size={14} />
+        <Link href="/" className="text-link mb-12 md:mb-16">
           <span>Home</span>
+          <ArrowLeft size={16} strokeWidth={1.6} />
         </Link>
 
         {/* Header */}
         <div className="mb-12 max-w-3xl space-y-6 md:mb-16">
-          <h1 className="text-5xl md:text-7xl font-medium tracking-tight text-white/95">
+          <h1 className="text-5xl md:text-7xl font-medium tracking-[-0.05em] text-white">
             Things I&apos;ve Built
           </h1>
-          <p className="max-w-2xl text-lg text-white/70">
+          <p className="max-w-2xl text-lg leading-relaxed text-white/60 text-pretty">
             Deployed applications built while studying. Each one involved choosing a stack, solving a real problem, and getting it to a live URL.
           </p>
         </div>
@@ -79,13 +76,13 @@ export default function WorkPage() {
         {filtered.length > 0 ? (
           <div>
             {filtered.map((project, i) => (
-              <ProjectCard key={project.id} project={project} index={i} />
+              <ProjectCard key={project.id} project={project} index={i} headingLevel="h2" />
             ))}
           </div>
         ) : (
-          <p className="text-white/60 py-24 text-center">No projects in this category yet.</p>
+          <p className="border-t border-white/10 py-12 text-center text-lg text-white/60">No projects in this category yet.</p>
         )}
       </div>
-    </main>
+    </div>
   );
 }

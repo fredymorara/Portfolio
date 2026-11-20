@@ -4,12 +4,12 @@ const Logo = () => {
   return (
     <Link
       href="/"
-      className="flex items-center gap-1 font-bold tracking-tight text-xl transition-opacity hover:opacity-80"
+      className="group flex shrink-0 items-center gap-3 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
     >
-      <span className="text-white">
-        Fredrick M.
+      <span className="h-2 w-2 bg-accent-sunset-start transition-shadow duration-500 group-hover:shadow-[0_0_12px_var(--accent-glow-strong)]" />
+      <span className="font-Silkscreen text-xs uppercase tracking-[0.22em] text-white/90 transition-colors group-hover:text-white">
+        FM / Portfolio
       </span>
-      <span className="h-1.5 w-1.5 rounded-full bg-accent-sunset-start shadow-[0_0_8px_#FF512F]" />
     </Link>
   );
 };

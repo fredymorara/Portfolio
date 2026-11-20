@@ -1,42 +1,43 @@
+'use client';
+
 import Projects from './Projects';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 const ProjectsSection = () => {
   return (
-    <section className="relative px-6 py-16 md:px-12 md:py-24 xl:px-20" id="projects" aria-label="Featured Projects">
-      <div className="w-full">
-        <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="space-y-6">
-            <h2 className="text-4xl font-medium tracking-tight md:text-6xl lg:text-7xl text-white/95">
-              Things I&apos;ve Built
+    <section
+      className="relative px-6 py-20 md:px-12 md:py-28 xl:px-20"
+      id="projects"
+      aria-label="Selected projects"
+    >
+      <div className="mx-auto w-full max-w-[1400px]">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-90px' }}
+          transition={{ duration: 0.7, ease: EASE }}
+          className="mb-16 flex flex-col gap-8 md:mb-20 md:flex-row md:items-end md:justify-between"
+        >
+          <div>
+            <h2 className="text-4xl font-medium leading-none tracking-[-0.05em] text-white md:text-7xl">
+              Selected work
             </h2>
-            <p className="max-w-2xl text-lg text-white/70 md:text-xl">
-              Deployed applications built while studying. Each one involved choosing a stack, solving a real problem, and getting it to a live URL.
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/60">
+              Deployed applications, each one a decision about the stack, a real
+              problem, and a live URL.
             </p>
           </div>
-          {/* Header Action: primary entry on desktop/tablet */}
-          <Link
-            href="/work"
-            className="group hidden md:inline-flex shrink-0 items-center gap-3 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-white/85 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
-          >
-            <span>See all projects</span>
-            <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <Link href="/work" className="text-link shrink-0 text-base">
+            <span>All projects</span>
+            <ArrowUpRight size={18} strokeWidth={1.6} />
           </Link>
-        </div>
+        </motion.div>
 
         <Projects />
-
-        {/* Mobile Action: natural next step after browsing featured cards */}
-        <div className="mt-8 flex justify-start md:hidden">
-          <Link
-            href="/work"
-            className="group inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-white/85 transition-all duration-300 hover:border-accent-sunset-start/50 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
-          >
-            <span>See all projects</span>
-            <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
-        </div>
       </div>
     </section>
   );

@@ -1,71 +1,78 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import Logo from './Logo';
-
 import { socialLinks } from '@/constants/contacts';
+import { ArrowUpRight } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-background border-t border-white/10 overflow-hidden">
-      <div className="mx-auto max-w-7xl px-6 py-20 md:py-32 flex flex-col gap-20">
-        
-        {/* Top Split */}
-        <div className="flex flex-col md:flex-row items-start justify-between gap-12">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-background">
+      <div className="relative z-10 mx-auto max-w-[1400px] px-6 py-20 md:px-12 md:py-28 xl:px-20">
+        <div className="flex flex-col gap-16 md:flex-row md:items-start md:justify-between">
           <div className="flex flex-col gap-6">
             <Logo />
-            <p className="text-white/70 max-w-sm text-sm leading-relaxed">
-              Crafting premium digital experiences through robust engineering and precise design.
+            <p className="max-w-sm text-base leading-relaxed text-white/50">
+              Full-stack engineering and practical AI, built for the people who
+              use it.
             </p>
           </div>
 
-          <nav aria-label="Portfolio pages" className="flex flex-col gap-6">
-            <h3 className="font-Silkscreen text-xs uppercase tracking-[0.2em] text-white/70">Explore</h3>
-            <div className="flex gap-4 text-sm text-white/75">
-              <Link href="/work" className="py-2 px-3 -ml-3 rounded-md transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start">Projects</Link>
-              <Link href="/certificates" className="py-2 px-3 rounded-md transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start">Certificates</Link>
-            </div>
+          <nav aria-label="Portfolio pages" className="flex flex-col gap-5">
+            <span className="font-Silkscreen text-xs uppercase tracking-[0.2em] text-white/60">
+              Explore
+            </span>
+            <Link href="/work" className="text-link text-base">
+              <span>Projects</span>
+              <ArrowUpRight size={15} strokeWidth={1.5} />
+            </Link>
+            <Link href="/education" className="text-link text-base">
+              <span>Education</span>
+              <ArrowUpRight size={15} strokeWidth={1.5} />
+            </Link>
+            <Link href="/certificates" className="text-link text-base">
+              <span>Certificates</span>
+              <ArrowUpRight size={15} strokeWidth={1.5} />
+            </Link>
           </nav>
 
-          <nav aria-label="Social media links" className="flex flex-col gap-6">
-            <h3 className="font-Silkscreen text-xs uppercase tracking-[0.2em] text-white/70">Connect</h3>
-            <ul className="flex gap-4">
-              {socialLinks.map((socialLink) => (
-                <li key={socialLink.id}>
-                  <Link 
-                    href={socialLink.path} 
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex h-12 w-12 min-h-12 min-w-12 items-center justify-center rounded-full border border-white/15 bg-white/5 transition-all duration-300 hover:bg-white hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start group"
-                  >
-                    <Image
-                      src={socialLink.icon}
-                      alt={socialLink.alt}
-                      width={20}
-                      height={20}
-                      className="opacity-75 transition-all duration-300 group-hover:invert group-hover:opacity-100"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <nav aria-label="Social media links" className="flex flex-col gap-5">
+            <span className="font-Silkscreen text-xs uppercase tracking-[0.2em] text-white/60">
+              Connect
+            </span>
+            {socialLinks.map((socialLink) => (
+              <a
+                key={socialLink.id}
+                href={socialLink.path}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link text-base"
+              >
+                <span>{socialLink.id}</span>
+                <ArrowUpRight size={15} strokeWidth={1.5} />
+              </a>
+            ))}
           </nav>
         </div>
 
-        {/* Bottom Split */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-8 border-t border-white/10 text-sm text-white/65">
-          <p>© {currentYear} Fredrick M. Morara. All rights reserved.</p>
-          <div className="flex gap-4">
-            <Link href="mailto:momanyifredm@gmail.com" className="py-1.5 px-2 rounded-md hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start">Email</Link>
-            <Link href="/llms.txt" className="py-1.5 px-2 rounded-md hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start">llms.txt</Link>
+        <div className="mt-20 flex flex-col gap-5 border-t border-white/10 pt-8 text-sm text-white/60 md:flex-row md:items-center md:justify-between">
+          <p>© {currentYear} Fredrick M. Morara.</p>
+          <div className="flex gap-8">
+            <Link href="mailto:momanyifredm@gmail.com" className="transition-colors hover:text-white">
+              Email
+            </Link>
+            <Link href="/llms.txt" className="transition-colors hover:text-white">
+              llms.txt
+            </Link>
           </div>
         </div>
       </div>
 
-      {/* Massive Background Typography */}
-      <div className="absolute bottom-0 left-0 right-0 flex justify-center pointer-events-none opacity-[0.09] select-none overflow-hidden" aria-hidden="true">
-        <span className="text-[15vw] font-bold tracking-tighter whitespace-nowrap leading-none translate-y-1/4">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center overflow-hidden opacity-[0.07] select-none"
+      >
+        <span className="translate-y-1/4 whitespace-nowrap text-[15vw] font-semibold leading-none tracking-[-0.06em]">
           MORARA
         </span>
       </div>
