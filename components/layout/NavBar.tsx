@@ -121,7 +121,7 @@ const NavBar = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-x-0 bottom-0 top-[72px] z-40 flex flex-col items-center overflow-y-auto bg-background/98"
+            className="fixed inset-x-0 bottom-0 top-[72px] z-40 flex flex-col items-center overflow-y-auto bg-background"
           >
             <div className="my-auto flex flex-col items-center gap-10 px-6 py-8">
               <NavLinks isMobile={true} onLinkClick={closeMenu} />
