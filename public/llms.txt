@@ -1,4 +1,4 @@
-# Fredrick Momanyi Morara – Full-Stack & Applied AI Engineer
+# Fredrick Momanyi Morara - Full-Stack & Applied AI Engineer
 
 > Portfolio: https://freddymorara.tech
 > GitHub: https://github.com/fredymorara
@@ -12,17 +12,17 @@ Fredrick Momanyi Morara is an early-career Full-Stack Developer and AI Engineer 
 ---
 
 ## Work & Internship Experience
-- **Backend AI Engineer Intern** — FlyRank AI (Jul 2026 – Present): Mentorship-driven backend AI engineering, studying and implementing AI agent workflows, model integrations, and backend services under senior engineering guidance.
-- **Software Developer Intern (Industrial Attachment)** — Benir Houlder Ltd (Jan 2026 – Mar 2026): Designed, developed, and deployed the official website and customer interface for HansCredit (https://hanscredit.co.ke), a microfinance institution in Kenya.
+- **Backend AI Engineer Intern**: FlyRank AI (Jul 2026 - Present): Mentorship-driven backend AI engineering, studying and implementing AI agent workflows, model integrations, and backend services under senior engineering guidance.
+- **Software Developer Intern (Industrial Attachment)**: Benir Houlder Ltd (Jan 2026 - Mar 2026): Designed, developed, and deployed the official website and customer interface for HansCredit (https://hanscredit.co.ke), a microfinance institution in Kenya.
 
 ---
 
 ## Education
-- **BSc in Information Technology** — Kabarak University (awaiting graduation, 18 December 2026)
-- **Future AWS Agent Engineer** — Udacity nanodegree (completed)
-- **AWS AI & ML Scholars** — AWS scholarship delivered with Udacity (2024)
-- **Artificial Intelligence Fundamentals** — DataCamp (15 May 2026): https://freddymorara.tech/certificates/ai-fundamentals-datacamp
-- **Associate AI Engineer for Developers** — DataCamp (14 Sep 2026): https://freddymorara.tech/certificates/ai-datacamp
+- **BSc in Information Technology**: Kabarak University (awaiting graduation, 18 December 2026)
+- **Future AWS Agent Engineer**: Udacity nanodegree (completed)
+- **AWS AI & ML Scholars**: AWS scholarship delivered with Udacity (2024)
+- **Artificial Intelligence Fundamentals**: DataCamp (15 May 2026): https://freddymorara.tech/certificates/ai-fundamentals-datacamp
+- **Associate AI Engineer for Developers**: DataCamp (14 Sep 2026): https://freddymorara.tech/certificates/ai-datacamp
 - Full detail: https://freddymorara.tech/education
 
 ---
@@ -103,34 +103,33 @@ Fredrick Momanyi Morara is an early-career Full-Stack Developer and AI Engineer 
 
 ## Verified Professional Credentials
 
-- **Associate AI Engineer for Developers** (DataCamp) – 9 completed modules in OpenAI API, LangChain, Pinecone, Hugging Face, Embeddings, LLMOps
-  - Verification: https://freddymorara.tech/credentials/ai-datacamp
-- **Developing AI Applications** (DataCamp) – 8 completed modules in AI Ethics, LangChain, Hugging Face, Prompt Engineering
-  - Verification: https://freddymorara.tech/credentials/developing-ai-applications-datacamp
-- **Microsoft Azure Fundamentals (AZ-900)** (DataCamp) – Cloud architecture, governance, and services
-  - Verification: https://freddymorara.tech/credentials/azure-fundamentals-datacamp
+- **Associate AI Engineer for Developers** (DataCamp) - 9 completed modules in OpenAI API, LangChain, Pinecone, Hugging Face, Embeddings, LLMOps
+  - Verification: https://freddymorara.tech/certificates/ai-datacamp
+- **Developing AI Applications** (DataCamp) - 8 completed modules in AI Ethics, LangChain, Hugging Face, Prompt Engineering
+  - Verification: https://freddymorara.tech/certificates/developing-ai-applications-datacamp
+- **Microsoft Azure Fundamentals (AZ-900)** (DataCamp) - Cloud architecture, governance, and services
+  - Verification: https://freddymorara.tech/certificates/azure-fundamentals-datacamp
 - **Artificial Intelligence Fundamentals** (DataCamp)
   - Verification: https://www.datacamp.com/skill-verification/AIF0020406437984
 - **Microsoft Learn Applied Skills**:
-  - Develop generative AI apps in Azure: https://freddymorara.tech/credentials/gen-ai-apps-azure
-  - Develop AI agents on Azure: https://freddymorara.tech/credentials/ai-agents-azure
-  - Extract insights from visual data on Azure: https://freddymorara.tech/credentials/visual-data-azure
-  - Develop computer vision solutions with Microsoft Foundry: https://freddymorara.tech/credentials/computer-vision-foundry
-  - Develop natural language solutions in Azure: https://freddymorara.tech/credentials/natural-language-azure
+  - Develop generative AI apps in Azure: https://freddymorara.tech/certificates/gen-ai-apps-azure
+  - Develop AI agents on Azure: https://freddymorara.tech/certificates/ai-agents-azure
+  - Extract insights from visual data on Azure: https://freddymorara.tech/certificates/visual-data-azure
+  - Develop computer vision solutions with Microsoft Foundry: https://freddymorara.tech/certificates/computer-vision-foundry
+  - Develop natural language solutions in Azure: https://freddymorara.tech/certificates/natural-language-azure
 - **IBM SkillsBuild**: Web Development Fundamentals (Credly verified)
-  - Verification: https://freddymorara.tech/credentials/web-development-fundamentals-ibm
+  - Verification: https://freddymorara.tech/certificates/web-development-fundamentals-ibm
 - **Codecademy**: Learn React
-  - Verification: https://freddymorara.tech/credentials/learn-react-codecademy
+  - Verification: https://freddymorara.tech/certificates/learn-react-codecademy
 - **Cisco Networking Academy**:
-  - Linux Unhatched (Credly verified): https://freddymorara.tech/credentials/linux-unhatched-cisco
-  - JavaScript Essentials 1 (Credly verified): https://freddymorara.tech/credentials/javascript-essentials-1-cisco
-  - JavaScript Essentials 2 (Credly verified): https://freddymorara.tech/credentials/javascript-essentials-2-cisco
+  - Linux Unhatched (Credly verified): https://freddymorara.tech/certificates/linux-unhatched-cisco
+  - JavaScript Essentials 1 (Credly verified): https://freddymorara.tech/certificates/javascript-essentials-1-cisco
+  - JavaScript Essentials 2 (Credly verified): https://freddymorara.tech/certificates/javascript-essentials-2-cisco
 
 ---
 
 ## Contact & Hiring Inquiries
 - Portfolio: https://freddymorara.tech
 - Email: momanyifredm@gmail.com
-- Phone: +254796795712
 - LinkedIn: https://www.linkedin.com/in/freddymorara/
 - GitHub: https://github.com/fredymorara

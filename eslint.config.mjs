@@ -9,7 +9,10 @@ const eslintConfig = [
       'dist/**',
       'public/**',
       '.agent/**',
+      '.agents/**',
       '.github/**',
+      '.impeccable/**',
+      '.opencode/**',
     ],
   },
 ];

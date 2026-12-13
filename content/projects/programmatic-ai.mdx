@@ -3,10 +3,10 @@ title: "Programmatic AI Orchestration"
 description: "Building a Local Autonomous Travel Assistant with Python and the AWS Bedrock Converse API."
 ---
 
-> **Note:** The original architecture report for this project is available for download. [Download Original Report](/programmatic-ai/Local_Bedrock_Converse_Travel_Planner_Documentation.docx)
+> **Note:** The original architecture report for this project is available for download. [Download Original Report](/docs/reports/local-bedrock-converse-travel-planner.docx)
 
 ## Overview & Objectives
-Managed orchestration frameworks — like AWS Bedrock AgentCore Gateways and MCP targets — provide turnkey abstractions for building agents. Production engineering, though, frequently requires finer-grained control over execution flow, token overhead, tool-execution latency, and message payloads.
+Managed orchestration frameworks—like AWS Bedrock AgentCore Gateways and MCP targets—provide turnkey abstractions for building agents. Production engineering, though, frequently requires finer-grained control over execution flow, token overhead, tool-execution latency, and message payloads.
 
 The goal of this project was to step down from managed agent frameworks entirely and build an autonomous ReAct (Reason, Act, Observe) travel planning assistant in plain Python, using the AWS Bedrock `converse` API directly rather than any Gateway or Harness.
 
@@ -51,7 +51,7 @@ Building this by hand made the practical differences between Bedrock's two invoc
 | **Tool Calling Support** | Manual formatting; developer parses raw strings or model-specific markup | Native `toolConfig` schema support |
 | **Conversation State** | Manual serialization of prior turns into a proprietary prompt format | Standardized message history (`user`, `assistant`, `toolResult` roles) |
 | **Tool Turn Management** | Developer manually tracks tool-call markers in raw output | Structured `stopReason`: `"tool_use"` and `toolUseId` fields |
-| **Portability** | Low — swapping models means rewriting the payload parser | High — swap `modelId` without touching the message schema |
+| **Portability** | Low: swapping models means rewriting the payload parser | High: swap `modelId` without touching the message schema |
 
 The `converse` API is effectively what made this project tractable as a small script rather than a per-model integration exercise.
 
@@ -71,7 +71,7 @@ $env:AWS_DEFAULT_REGION="us-east-1"
 ```
 
 ### Handling Underspecified Prompts & Schema Defaults
-With an open-ended prompt like *"I am planning on visiting london soon"*, the model filled the required `date` field in `get_weather` with an unprompted placeholder date (2023-10-01) — because the schema marked `date` as required, so the model had to supply something to make a valid call.
+With an open-ended prompt like *"I am planning on visiting london soon"*, the model filled the required `date` field in `get_weather` with an unprompted placeholder date (2023-10-01) because the schema marked `date` as required and the model needed to provide a valid tool call.
 
 **Resolution:** the tool implementation used safe `.get()` lookups instead of direct dictionary indexing:
 ```python
@@ -137,7 +137,7 @@ TOOLS = [
 
 ## Verification & Execution Traces
 
-### Trace 1 — Underspecified Date (Graceful Degradation)
+### Trace 1: Underspecified Date (Graceful Degradation)
 *"I am planning on visiting london soon"*
 - `get_weather({'date': '2023-10-01', 'city': 'London'})` → `{'condition': 'No data available'}`
 - `get_top_attractions({'city': 'London'})` → 8 attractions returned
@@ -157,14 +157,14 @@ activities accordingly.
 ```
 The model correctly reasoned about the missing data rather than inventing a forecast, and adjusted its recommendation to compensate.
 
-### Trace 2 — Rainy Day with Family (Multi-Constraint Filtering)
+### Trace 2: Rainy Day with Family (Multi-Constraint Filtering)
 *"I'll be in London on 2026-03-14 with my family."*
 - `get_weather` → light rain in the morning, 11°C, "bring a light jacket and umbrella"
 - `get_top_attractions` → 8 attractions returned
 
 **Result:** the agent filtered out all three adult-nightlife options and prioritized family-friendly indoor/mixed venues (British Museum, Tower of London, Natural History Museum), explicitly folding in the morning-rain warning and gear recommendation.
 
-### Trace 3 — Adult Night Out (Demographic Inversion)
+### Trace 3: Adult Night Out (Demographic Inversion)
 *"I'm in London on 2026-03-14 for a night out with friends. What do you suggest?"*
 Same tools, same date, called in parallel. **Agent output:**
 ```
@@ -178,11 +178,11 @@ Here's what you can do for a night out in London on 2026-03-14:
 2. Soho Nightlife (Mix of indoor and outdoor venues)
 3. Shoreditch Bar Crawl (4-hour tour across popular venues)
 ```
-Same date, same underlying data, same tools — but the filter inverted completely based on stated audience, confirming the agent is reasoning over the data rather than returning a fixed answer per city.
+Same date, same underlying data, same tools—but the filter inverted completely based on stated audience, confirming the agent is reasoning over the data rather than returning a fixed answer per city.
 
 ## Key Takeaways & Production Insights
-- **ReAct logic can live anywhere:** whether orchestrated via an AWS Bedrock AgentCore Gateway over MCP, or a ~100-line Python script calling `boto3` directly, the core principles remain identical — strict tool contracts, explicit guardrail prompts, and a conversational feedback loop.
+- **ReAct logic can live anywhere:** whether orchestrated via an AWS Bedrock AgentCore Gateway over MCP, or a ~100-line Python script calling `boto3` directly, the core principles remain identical: strict tool contracts, explicit guardrail prompts, and a conversational feedback loop.
 - **Unified API abstractions prevent vendor lock-in:** the Bedrock `converse` API standardizes multi-turn tool calling across Amazon Nova, Anthropic Claude, and Meta Llama, removing the need to maintain model-specific JSON serializers.
 - **Defensive tool coding is essential:** LLMs can extrapolate or normalize missing parameters (such as hallucinating a placeholder date). Structuring tool endpoints to return structured error dicts or fallback statuses prevents catastrophic application crashes.
-- **Same data, different lens:** Trace 2 and Trace 3 share the identical city, date, and attraction list, yet produce inverted recommendations purely from stated audience — solid evidence the agent is filtering contextually rather than pattern-matching a canned response.
-- **Credential handling changes shape outside the browser lab:** every local-dev pivot across these projects has needed the same fix — explicitly injecting temporary AWS credentials into the local shell session, since nothing is pre-authenticated outside the managed lab terminal.
+- **Same data, different lens:** Trace 2 and Trace 3 share the identical city, date, and attraction list, yet produce inverted recommendations purely from stated audience: solid evidence the agent is filtering contextually rather than pattern-matching a canned response.
+- **Credential handling changes shape outside the browser lab:** every local-dev pivot across these projects has needed the same fix: explicitly injecting temporary AWS credentials into the local shell session, since nothing is pre-authenticated outside the managed lab terminal.

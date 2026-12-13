@@ -49,7 +49,7 @@ async function run() {
   ]);
 
   fs.writeFileSync(path.join(__dirname, '../public/favicon.ico'), multiIco);
-  fs.writeFileSync(path.join(__dirname, '../app/favicon.ico'), multiIco);
+  fs.writeFileSync(path.join(__dirname, '../src/app/favicon.ico'), multiIco);
   console.log('✓ public/favicon.ico and app/favicon.ico created:', multiIco.length, 'bytes');
 }
 

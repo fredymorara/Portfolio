@@ -1,6 +1,6 @@
 ---
 name: Fredrick Morara — Portfolio
-description: A dark sunset wave field with kinetic typography, hairline structure and restrained sunset light.
+description: A dark sunset wave field with kinetic typography, hairline structure, and restrained sunset light.
 colors:
   void: "#050505"
   surface: "#0A0A0A"
@@ -43,8 +43,12 @@ components:
     backgroundColor: "transparent"
     textColor: "{colors.text-primary}"
   nav-bar:
-    backgroundColor: "rgba(5,5,5,0.85)"
+    backgroundColor: "rgba(5,5,5,0.95)"
     textColor: "{colors.text-primary}"
+  filter-tab:
+    backgroundColor: "transparent"
+    textColor: "{colors.text-muted}"
+    padding: "0 0 0.5rem 0"
 ---
 
 # Design System: Fredrick Morara — Portfolio
@@ -53,36 +57,36 @@ components:
 
 **Creative North Star: "The Sunset Field"**
 
-The site sits on one continuous, darkened sunset field rather than a stack of containers. The original hero's raymarched waves — deep red at the horizon, ember at the crests — now drift behind every page, held back by a single veil so type stays legible. Against that field the visitor's name assembles letter by letter, and everything else recedes into one disciplined rhythm of hairlines, generous space and large, tightly tracked type.
+The site sits on one continuous, darkened sunset field rather than a stack of containers. The hero's raymarched waves (deep red at the horizon, ember at the crests) drift behind every page, held back by a dark veil so type stays legible. Against that field the visitor's name assembles letter by letter, and everything else settles into a disciplined rhythm of one-pixel hairlines, generous whitespace, and tightly tracked display type.
 
-The rejected reference is the earlier "Cyber-Vanguard" world: nested double-bezel cards, white pill buttons, section numbers and rows of glass badges. That world was decorative and generic. Here, structure is drawn with one-pixel rules and depth is made with light, never with stacked rings or drop shadows.
+The rejected reference is the earlier "Cyber-Vanguard" world: nested double-bezel cards, white pill buttons, section numbers, and rows of glass badges. Here, structure is drawn with one-pixel rules and depth is created with light, never with stacked rings or drop shadows.
 
 **Key Characteristics:**
-- Deep void ground (`#050505`) carrying a fixed, darkened sunset wave field across every page.
-- Three motion layers: the drifting field, kinetic name assembly, and one shared, restrained scroll reveal on section content.
-- Hairline-bordered rows and panels; no cards, no pills, no badges.
-- Outfit at heavy tracking for display, Silkscreen only for labels and measurements.
-- Sunset gradient (`#FF512F` → `#DD2476`) used in exactly two accent moments.
+- Deep void ground (`#050505`) carrying a fixed, darkened sunset wave field across every route.
+- Three motion layers: the drifting field, once-per-session kinetic name assembly, and one shared scroll reveal on section content.
+- Hairline-bordered rows and panels; no cards, no pills, no badges, and no section numbers.
+- Outfit at tight tracking for display and body copy; Silkscreen reserved strictly for short labels and measurements.
+- Sunset gradient (`#FF512F` to `#DD2476`) restricted to at most two accent moments per screen.
 
 ## Colors
 
 A near-black ground carrying a single warm accent family.
 
 ### Primary
-- **Sunset Start** (#FF512F): The leading edge of the accent rule, the wave crests, and the hover marker on rows and links.
-- **Sunset End** (#DD2476): The trailing edge of the accent rule and the emphasis on the contact statement.
+- **Sunset Start** (`#FF512F`): Leading edge of the accent rule, wave crests, active tab underlines, and the hover marker on rows and links.
+- **Sunset End** (`#DD2476`): Trailing edge of the accent rule and the emphasis on the closing contact statement.
 
 ### Neutral
-- **Void** (#050505): The page ground beneath the sunset field.
-- **Surface** (#0A0A0A): The interior of work panels and the no-image project plate.
-- **Text Primary** (#FFFFFF): Display, titles and active labels.
-- **Text Muted** (#A6A6A6): Body copy and resting metadata; always white at reduced opacity over the void, never a mid-tone gray painted onto it.
-- **Hairline** (rgba(255,255,255,0.10)): Every divider, border and rule.
+- **Void** (`#050505`): Page ground beneath the sunset field.
+- **Surface** (`#0A0A0A`): Interior of project preview plates and no-image fallback panels.
+- **Text Primary** (`#FFFFFF`): Display type, headings, and active navigation or filter states.
+- **Text Muted** (`#A6A6A6`): Body copy and resting metadata, rendered as white at reduced opacity over the void.
+- **Hairline** (`rgba(255,255,255,0.10)`): Every divider, border, and horizontal rule.
 
 ### Named Rules
 **The Sparse Light Rule.** The sunset accent appears in at most two places on any screen. Its rarity is what makes it register.
 
-**The Darkened Field Rule.** The ground stays `#050505`, and the wave field stays a dim sunset glow — never a bright wash. Separation comes from hairlines and light, not from lifting the background toward charcoal or adding a second hue.
+**The Darkened Field Rule.** The ground stays `#050505`, and the wave field stays a dim sunset glow rather than a bright wash. Separation comes from hairlines and light, not from lifting the background toward charcoal.
 
 ## Typography
 
@@ -90,78 +94,73 @@ A near-black ground carrying a single warm accent family.
 **Body Font:** Outfit
 **Label Font:** Silkscreen
 
-**Character:** Outfit is geometric and unapologetically tight, giving the page a block-like, engineered voice. Silkscreen appears only where something is being measured or labeled, never as decoration.
+**Character:** Outfit is geometric and tightly tracked, giving headings a block-like, engineered voice. Silkscreen appears only where something is being measured, dated, or navigated.
 
 ### Hierarchy
-- **Display** (600, `clamp(3rem, 10.2vw, 7rem)`, 0.82, -0.055em): The kinetic hero name, uppercase, split into animated characters.
-- **Headline** (500, 2.25–4.5rem, -0.05em): Section titles such as Selected work and Open to opportunities.
-- **Title** (500, 1.5–3rem, -0.045em): Project and capability names.
-- **Body** (400, 1–1.25rem, 1.7): Paragraphs, set to a 65–75ch measure and tinted muted.
-- **Label** (Silkscreen, 12px, 0.2em, uppercase): Dates, categories, navigation and scroll cues. Never smaller — the pixel face loses word shape below 12px.
-- **Stack list** (Outfit, 14px, 1.7): Technical stack strings are prose, not labels. Set them in body Outfit with `text-wrap: pretty`, never as stretched Silkscreen.
+- **Display** (600, `clamp(3rem, 10.2vw, 7rem)`, line-height 0.82, tracking -0.055em): Uppercase kinetic hero name, split into animated characters.
+- **Headline** (500, 2.25rem to 4.5rem, tracking -0.05em): Section titles (`Selected work`, `Certificates`) and inner-page titles.
+- **Title** (500, 1.5rem to 3rem, tracking -0.045em): Project, capability, experience, and education titles.
+- **Body** (400, 1rem to 1.25rem, line-height 1.7): Paragraphs set to a 65ch to 75ch measure.
+- **Label** (Silkscreen, 12px, tracking 0.2em, uppercase): Dates, categories, navigation links, and scroll cues. Never smaller than 12px.
+- **Stack list** (Outfit, 14px, line-height 1.7): Technical stack lists stay in Outfit body copy with pretty wrapping, never stretched Silkscreen.
 
 ### Named Rules
-**The One Voice Rule.** Outfit and Silkscreen carry the entire page. No third face, no italic display, no system fallback as a display voice.
+**The One Voice Rule.** Outfit and Silkscreen carry the entire site. No third typeface, no italic display, and no system display fallback.
 
-**The Legible Label Rule.** Silkscreen is for short measurements and labels only; it never drops below 12px and never carries a long technical string. Body-sized information stays in Outfit.
-
-## Motion
-
-Three layers: the drifting field, the kinetic name and one shared scroll reveal. Motion is a compositor concern, not a paint concern.
-
-### Named Rules
-**The Compositor Rule.** Every reveal and hover animates `transform` or `opacity` only. Blur is a small accent on capable screens and is disabled entirely below 768px or on coarse pointers; backdrop blur stays at the smallest useful radius. Hover transitions name their properties rather than using `transition-all`.
-
-**The Budget Rule.** The raymarched field is capped at 24fps and 32 steps at DPR 1, rendered at 0.4 resolution and upscaled by the browser, pauses when offscreen or hidden, and falls back to a still frame on reduced motion or constrained connections.
+**The Legible Label Rule.** Silkscreen is for short measurements and labels only; it never drops below 12px and never carries long technical strings.
 
 ## Layout
 
-A single `max-w-[1400px]` container with `px-6` on phones, `md:px-12` on tablets and `xl:px-20` on wide screens. The hero fills `100svh` and centers its content between a fixed 72px navigation bar and a generous bottom gutter. Sections use `py-20` on small screens and `py-28` on medium and up; the same rhythm repeats throughout rather than varying per section.
+Every route shares a single `1400px` max-width container with `24px` horizontal padding on phones, `48px` on tablets, and `80px` on wide screens. The hero fills `100svh` between the fixed `72px` navigation bar and a bottom gutter. Sections use `80px` vertical padding on small screens and `112px` on medium and larger screens.
 
-Two-column arrangements (about, tooling, contact) put a sticky statement on the left and the evidence on the right at `lg`, and collapse to one column below it. Work rows alternate the position of the screenshot across two columns. Every list is separated by a single top or bottom hairline, never by a card boundary.
+Two-column sections (`About`, `Education`, `Techs`, `Contact`) place a sticky header on the left and hairline rows on the right at large viewports, collapsing to one column below. Project rows alternate the screenshot side on wide screens.
 
 ## Elevation & Depth
 
-No shadow vocabulary exists in this system. Depth is made three ways: the sunset field behind the whole site, a subtle vignette that keeps the type legible, and one-pixel borders that divide content. A large blurred sunset pool sits behind the contact statement at very low opacity. Shadows are not used to lift or separate elements.
+No shadow vocabulary exists in this system. Depth is conveyed three ways: the sunset field behind the site, a subtle vignette veil that keeps copy legible, and one-pixel borders dividing content.
 
 ### Named Rules
-**The Drawn Rule.** Structure is drawn, not raised. Use a border, a tint or a leading marker; never a box shadow or a stacked bezel.
+**The Drawn Rule.** Structure is drawn, not raised. Use a border, a tint, or a leading marker; never a box shadow or a stacked bezel.
+
+**The Compositor Rule.** Scroll reveals animate `transform` and `opacity`; the kinetic hero may also use blur on capable screens. Hover feedback names the properties it transitions rather than using `transition-all`. Motion blur is disabled below `768px` and on coarse pointers. Press feedback stays subtle, with scale values from `0.95` to `0.99`.
 
 ## Shapes
 
-Corners are square on every panel, row and navigation bar. The only round form is the 8px marker dot that leads a capability row or sits in the wordmark. Buttons do not exist as filled shapes; actions are text with an underline that draws itself and an arrow that shifts on hover.
+Corners are square on every panel, row, filter tab, and navigation bar. The only round form is the `6px` status dot leading capability, experience, or in-progress education rows. Filled pill buttons do not exist; actions are text links with a drawing underline and shifting arrow.
 
 ## Components
 
 ### Text link
-The only action vocabulary. A text label with a hairline that scales in from the left and a lucide arrow that shifts `-2px, 2px` on hover. Used for primary and secondary actions, project links and footer navigation. Default text is muted; hover is white. No filled pills, no background.
+The primary action vocabulary. A label with a bottom hairline that scales from the left and a Lucide arrow that shifts `(2px, -2px)` on hover (or `-3px` horizontally for left-arrow back links), plus `0.98` active press feedback.
 
 ### Sunset field
-The original hero waves, promoted to a fixed layer behind every page. A raymarched plasma surface drifts on a slow current, red at the horizon and ember at the crests, with grain and pointer interaction disabled. Rendered by `GlobalBackground` at low detail and held back by one `bg-background/35` veil (with a bottom fade), so it reads as a dim sunset glow rather than a bright backdrop. The home hero lets the field through unshaded; each section after it carries a `bg-background/30` veil so its copy stays legible. Paused when the tab is hidden and rendered as a single still frame under `prefers-reduced-motion`. The continuous raymarch runs only on the home page and only on unconstrained connections; inner routes and `save-data` / 2G clients get a zero-cost CSS still of the same field.
-
-### Hairline row
-The container for projects, certificates, capabilities and contact routes. A 1px top or bottom border, generous `py-7` to `py-16` padding, a small marker or label on the left, and the title and detail set opposite. Hover brightens the border and shifts the marker to sunset.
-
-### Education row
-The hairline row used for degrees, nanodegrees, scholarships and certifications. Period and credential type are Silkscreen labels; the name is Outfit and links to a detail page when one exists. Only an in-progress item carries the accent marker, so the section keeps to the Sparse Light Rule. One shared list powers the home section and `/education`.
+Rendered by `GlobalBackground` and `GradientWaves` behind every route, held back by a 35% void veil with a bottom fade. Capped at 24fps and 32 raymarch steps at DPR 1, paused when offscreen or hidden, and replaced by a CSS still on inner routes and constrained connections (`save-data` or 2G). Under `prefers-reduced-motion`, the home page's WebGL field renders one still frame without starting its animation loop.
 
 ### Navigation
-A fixed full-width bar, 72px tall, `rgba(5,5,5,0.95)` with a light backdrop blur and a bottom hairline. Desktop links are Silkscreen labels with an underline that draws on hover. The mobile menu is a full-screen void overlay with focus trap and Escape handling.
+Fixed full-width bar (`72px` tall, `rgba(5,5,5,0.95)` with subtle backdrop blur and bottom hairline). `NavLinks` highlights the active route via `usePathname()` with a persistent sunset underline. Mobile navigation opens a full-screen void dialog with focus trap and Escape handling.
+
+### Page header & Section header
+`PageHeader` standardizes every inner route with a left-arrow back link, page title, lead description, metadata slot, action links, and a bottom hairline. `SectionHeader` unifies Home section headings and optional sticky behavior.
+
+### Hairline rows
+`ProjectCard`, `CertificationRow`, `EducationList`, and grouped `Techs` rows share a `1px` top or bottom rule, generous vertical padding, square `40px` badge frames where applicable, and subtle border brightening on hover.
+
+### Filter tabs
+Underline tabs used on `/work` and `/certificates`, displaying each category label alongside its live item count in Silkscreen, with a sunset bottom border on the active tab and `0.97` press feedback.
 
 ### Kinetic name
-The hero signature. `FREDRICK / MORARA` is split into characters that rise from `38%` with a `-38°` rotation and a 6px blur that resolves, staggered by 42ms per character. The rise is kept inside each word's clipping box so large type never reads as sliced on tablets. A rotating role line below it crossfades with a vertical blur every 3.2 seconds. Reduced motion replaces both with a plain fade.
+`FREDRICK / MORARA` splits into characters that rise from `38%` with `-38deg` rotation and `6px` blur, guarded by `sessionStorage` so the full entrance plays once per session and subsequent visits fade in immediately.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** keep the ground at `#050505` and the sunset field dim enough that text stays legible on every page.
-- **Do** draw structure with 1px `rgba(255,255,255,0.10)` rules.
+- **Do** draw structure with `1px rgba(255,255,255,0.10)` rules.
 - **Do** keep the sunset accent to two moments per screen.
-- **Do** use Silkscreen only for labels and measurements.
+- **Do** use Silkscreen only for labels, dates, counts, and navigation.
 
 ### Don't:
-- **Don't** use badges, pill chips, glass tokens or section numbers anywhere on the site.
-- **Don't** build nested cards or bezel frames; there is no double-bezel in this world.
-- **Don't** invent bespoke per-section entrance animations; sections share one restrained scroll reveal, alongside the drifting field and the kinetic name.
-- **Don't** introduce a third typeface, an italic display face or a system display font.
-- **Don't** use drop shadows on resting elements.
+- **Don't** use badges, pill chips, glass tokens, eyebrow kickers, or section numbers anywhere on the site.
+- **Don't** build nested cards or double-bezel frames.
+- **Don't** invent bespoke per-section entrance animations; sections share one restrained scroll reveal.
+- **Don't** introduce a third typeface or drop shadows on resting elements.

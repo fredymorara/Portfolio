@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: hsl(var(--background));
+}
+
+@layer base {
+  :root {
+    /* Core void and sunset variables. */
+    --background: 0 0% 2%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 4%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 345 78% 50%;
+    --accent-foreground: 0 0% 98%;
+    /* The sunset accent — the single source for every accent tint and glow. */
+    --accent-sunset-start: 10 100% 59%;
+    --accent-sunset-end: 333 73% 50%;
+    /* The shader's wave red, kept as a token so the still field can match it. */
+    --sunset-wave: 358 69% 55%;
+    --accent-glow: hsl(var(--accent-sunset-start) / 0.8);
+    --accent-glow-strong: hsl(var(--accent-sunset-start) / 0.9);
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 12 100% 59%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background font-Outfit text-foreground text-xl antialiased;
+  }
+
+  ::selection {
+    background: hsl(var(--accent-sunset-end) / 0.35);
+    color: #ffffff;
+  }
+
+  html {
+    caret-color: hsl(var(--accent-sunset-start));
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.15) hsl(var(--background));
+    text-underline-offset: 4px;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--accent-sunset-start));
+    outline-offset: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-white/10;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-white/20;
+  }
+}
+
+@layer utilities {
+  /* The sunset accent, used only for emphasis. */
+  .text-gradient-sunset {
+    background-image: linear-gradient(100deg, hsl(var(--accent-sunset-start)) 0%, hsl(var(--accent-sunset-end)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  @media (forced-colors: active) {
+    .text-gradient-sunset {
+      background-image: none;
+      color: CanvasText;
+      -webkit-text-fill-color: CanvasText;
+    }
+  }
+
+  /* The one action vocabulary: text, a hairline that draws itself, an arrow. */
+  .text-link {
+    @apply relative inline-flex min-h-11 w-fit items-center gap-3 pb-1 font-medium tracking-tight text-white/80 transition-[color,transform] duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start;
+  }
+
+  .text-link:hover {
+    color: #ffffff;
+  }
+
+  .text-link > span {
+    @apply relative;
+  }
+
+  .text-link > span::after {
+    content: '';
+    @apply absolute inset-x-0 -bottom-1 h-px origin-left bg-accent-sunset-start transition-transform duration-500 ease-cinema;
+    transform: scaleX(0);
+  }
+
+  .text-link:hover > span::after,
+  .text-link:focus-visible > span::after {
+    transform: scaleX(1);
+  }
+
+  .text-link > svg {
+    @apply shrink-0 text-accent-sunset-start transition-transform duration-500 ease-cinema;
+  }
+
+  .text-link:hover > svg,
+  .text-link:focus-visible > svg {
+    transform: translate(2px, -2px);
+  }
+
+  .text-link-back:hover > svg,
+  .text-link-back:focus-visible > svg {
+    transform: translateX(-3px);
+  }
+}
+
+/* Low-power / small-screen devices skip filter work entirely. Transforms and
+   opacity still animate on the compositor, so the reveal keeps its rhythm. */
+@media (max-width: 768px), (pointer: coarse) {
+  [data-motion-blur] {
+    filter: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+  }
+}

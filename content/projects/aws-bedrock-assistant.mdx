@@ -3,8 +3,6 @@ title: "AWS Bedrock AI Travel Assistant"
 description: "An autonomous AI travel assistant built on AWS Bedrock AgentCore, utilizing MCP Gateways and Lambda functions for real-time weather and attraction reasoning."
 ---
 
-> **Note:** The original architecture report for this project is available for download. [Download Original Report](/travel-agent/AWS_Bedrock_AgentCore_Project_Documentation.docx)
-
 ## Overview
 
 This project set out to build a multi-tool, autonomous AI travel assistant on AWS Bedrock: a system that could take a natural language prompt like "I'll be in London this Saturday with my family, what should we do?" and reason its way to a genuinely useful, weather-aware answer by calling out to its own tools.
@@ -29,7 +27,7 @@ The starting point was a standard implementation blueprint built around classic 
 
 The fix was not a small tweak. It meant re-architecting the whole system design around an AgentCore Harness with modular MCP Lambda targets instead.
 
-![Lambda functions deployed on Python 3.12](/travel-agent/lambda-functions.png)
+![Lambda functions deployed on Python 3.12](/images/projects/travel-agent/lambda-functions.png)
 
 ### Tool Schema & Inbound Protocol Engineering
 Early attempts to create the Gateway threw validation errors:
@@ -37,15 +35,15 @@ Early attempts to create the Gateway threw validation errors:
 
 The root cause was incorrect wrapper nesting in the tool definitions. The fix was to re-engineer the tool definitions from nested tool objects into top-level, MCP-compliant JSON arrays for both the `get_weather` and `get_top_attractions` tools, each with its own explicit input schema.
 
-![MCP Lambda targets attached to Gateway](/travel-agent/gateway-targets.png)
+![MCP Lambda targets attached to Gateway](/images/projects/travel-agent/gateway-targets.png)
 
-![Completed travel-tools-gateway details](/travel-agent/gateway-details.png)
+![Completed travel-tools-gateway details](/images/projects/travel-agent/gateway-details.png)
 
 ### Overcoming LLM Tool-Use Failures
 With the Gateway working, the next blocker showed up at the model layer. Amazon Nova Pro v1 emitted conversational `<thinking>` tokens instead of a strict JSON tool-call sequence, which triggered a hard failure during tool calling:
 `modelStreamErrorException: Model produced invalid sequence as part of ToolUse`
 
-![Nova Pro v1 breaking tool-use parsing](/travel-agent/bedrock-error.png)
+![Nova Pro v1 breaking tool-use parsing](/images/projects/travel-agent/bedrock-error.png)
 
 The resolution was to pivot the inference engine to Amazon Nova 2 Lite, which strictly follows AgentCore's tool-calling sequence and produced clean, parseable tool calls with no further stream errors.
 
@@ -54,7 +52,7 @@ The last blocker was on the Lambda side. The original handlers were written for 
 
 The handlers were refactored to consume AgentCore's flat JSON event structure directly (e.g., `event.get('city')`, `event.get('date')`) while keeping the underlying multi-city mock data and dynamic attribute evaluation intact.
 
-![travel_assistant AgentCore Harness ready status](/travel-agent/harness-details.png)
+![travel_assistant AgentCore Harness ready status](/images/projects/travel-agent/harness-details.png)
 
 ## Lambda Implementations
 
@@ -122,7 +120,7 @@ The agent's execution:
 2. Called `get_top_attractions(city="London")` and received 4 attractions, a mix of indoor and outdoor.
 3. Synthesized both results, automatically filtering out the outdoor options (Hyde Park, London Eye) and recommending The British Museum and Tate Modern, with wet-weather context folded into the response.
 
-![Successful end-to-end run on Nova 2 Lite](/travel-agent/bedrock-success.png)
+![Successful end-to-end run on Nova 2 Lite](/images/projects/travel-agent/bedrock-success.png)
 
 This confirmed the agent was not simply calling tools on command. It was reasoning over the combined tool outputs to make a context-appropriate decision, which was the actual goal of the project.
 
