@@ -20,10 +20,6 @@ const Contact = () => {
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent-sunset-start to-transparent opacity-70"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 left-1/2 h-[30rem] w-[50rem] -translate-x-1/2 rounded-full bg-accent-sunset-end/[0.06] blur-[120px]"
-      />
 
       <motion.div
         initial={{ opacity: 0, y: 28 }}
@@ -33,7 +29,7 @@ const Contact = () => {
         className="relative mx-auto grid w-full max-w-[1400px] gap-14 lg:grid-cols-2 lg:gap-24"
       >
         <div>
-          <h2 className="text-5xl font-medium leading-[0.95] tracking-[-0.055em] text-white md:text-7xl lg:text-[5.5rem]">
+          <h2 className="text-5xl font-medium leading-[0.95] tracking-[-0.055em] text-white md:text-7xl lg:text-[4.5rem]">
             Open to
             <br />
             <span className="text-gradient-sunset">opportunities.</span>

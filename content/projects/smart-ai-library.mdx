@@ -19,10 +19,10 @@ This project is an enterprise-grade, full-stack library management system that m
 - **API Communication:** Native fetch with REST endpoints
 
 ### Backend (Core Logic & Queueing)
-- **Framework:** NestJS (Node.js, TypeScript)
-- **Task Scheduling:** `@nestjs/schedule` (Cron jobs for rate-limit protection)
+- **Runtime & Language:** Node.js and TypeScript
+- **Task Scheduling:** Scheduled Cron jobs for rate-limit protection
 - **File Parsing:** `multer` (File Interceptors) & `csv-parser`
-- **Security:** `@nestjs/throttler` (Rate Limiting), custom API Key Guards, JWT/bcrypt (Auth scaffolded)
+- **Security:** Rate limiting, custom API key guards, and JWT/bcrypt authentication (scaffolded)
 
 ### Database & Vector Storage
 - **Database:** Neon Serverless PostgreSQL
@@ -55,7 +55,7 @@ When a book is ingested (either manually or via CSV), the `CatalogService` execu
 ### 2. Rate-Limited Bulk CSV Ingestion
 Because the Gemini Free Tier limits requests to 15 Requests Per Minute (RPM), synchronously processing a CSV of 5,000 books would instantly crash the system.
 - **The Queue:** Uploading a CSV (`POST /catalog/upload/csv`) parses the file and inserts every row into the `ingestion_queue` table as `PENDING`.
-- **The Worker:** `CatalogWorker` runs a Cron job (`@Cron('*/5 * * * * *')`) every 5 seconds. It picks the oldest `PENDING` job, processes it through the pipeline, and marks it `COMPLETED`. This mathematically caps the system at 12 RPM, running safely 24/7.
+- **The Worker:** `CatalogWorker` runs a scheduled job every 5 seconds. It picks the oldest `PENDING` job, processes it through the pipeline, and marks it `COMPLETED`. This mathematically caps the system at 12 RPM, running safely 24/7.
 
 ### 3. Hybrid Semantic Search
 When a user asks a question in the `/chat` sandbox:
@@ -70,4 +70,4 @@ When a user asks a question in the `/chat` sandbox:
 For a developer taking over this project:
 - **Changing Vector DBs:** All vector logic is isolated in `src/rag/rag.service.ts` and `src/database/schema/chunks.ts`. You can swap `pgvector` for Pinecone or Milvus by altering these two files.
 - **Adding MARC 21 Support:** The `ingestion_queue` schema relies on an `isbn` and `customMetadata`. To add binary `.mrc` support, simply add a `POST /upload/marc` endpoint, use `marcjs` to parse the ISBNs, and dump them into the same Postgres queue. The `CatalogWorker` will handle the rest.
-- **Auth:** The auth module exists but is purposefully detached from controllers for rapid local testing. Secure the endpoints by enabling `@UseGuards(JwtAuthGuard)` on the catalog controllers.
+- **Auth:** The auth module exists but is purposefully detached from controllers for rapid local testing. Secure the endpoints by applying the JWT authentication guard to the catalog controllers.

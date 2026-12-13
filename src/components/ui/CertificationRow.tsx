@@ -29,6 +29,8 @@ export default function CertificationRow({
   showCategory = false,
   animate = true,
 }: CertificationRowProps) {
+  const TitleHeading = showCategory ? 'h2' : 'h3';
+
   const rowContent = (
     <>
       <div className="flex h-10 w-10 items-center justify-center border border-white/10 bg-white/[0.03] text-white/40 transition-colors duration-300 group-hover:border-accent-sunset-start/40 group-hover:text-accent-sunset-start">
@@ -46,7 +48,7 @@ export default function CertificationRow({
       </div>
 
       <div className="min-w-0">
-        <h3 className="text-lg font-medium tracking-tight text-white/85 transition-colors duration-300 group-hover:text-white md:text-xl">
+        <TitleHeading className="text-lg font-medium tracking-tight text-white/85 transition-colors duration-300 group-hover:text-white md:text-xl">
           {cert.slug ? (
             <Link
               href={`/certificates/${cert.slug}`}
@@ -66,7 +68,7 @@ export default function CertificationRow({
           ) : (
             cert.title
           )}
-        </h3>
+        </TitleHeading>
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-Silkscreen text-xs uppercase tracking-[0.18em] text-white/55">
           <span>{cert.issuer}</span>
           <span className="text-white/25" aria-hidden="true">·</span>
@@ -80,7 +82,7 @@ export default function CertificationRow({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:justify-end">
+      <div className="col-span-2 flex flex-wrap items-center gap-x-6 gap-y-2 pl-14 sm:col-span-1 sm:justify-end sm:pl-0">
         {cert.slug && (
           <Link href={`/certificates/${cert.slug}`} className="text-link text-sm">
             <span>Details</span>
@@ -104,7 +106,7 @@ export default function CertificationRow({
 
   if (!animate) {
     return (
-      <article className="group grid gap-4 border-b border-white/10 py-6 transition-colors duration-300 hover:border-white/25 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-7">
+      <article className="group grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 gap-y-3 border-b border-white/10 py-6 transition-colors duration-300 hover:border-white/25 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-7">
         {rowContent}
       </article>
     );
@@ -116,7 +118,7 @@ export default function CertificationRow({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-70px' }}
       transition={{ duration: 0.55, delay: (index % 5) * 0.05, ease: EASE }}
-      className="group grid gap-4 border-b border-white/10 py-6 transition-colors duration-300 hover:border-white/25 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-7"
+      className="group grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 gap-y-3 border-b border-white/10 py-6 transition-colors duration-300 hover:border-white/25 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-7"
     >
       {rowContent}
     </motion.article>

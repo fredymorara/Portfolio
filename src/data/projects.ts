@@ -28,14 +28,41 @@ export interface Project {
 export const projects: Project[] = [
 
   {
+    id: '10',
+    slug: 'novamart',
+    title: 'NovaMart',
+    subtitle: 'Multi-agent customer support system',
+    description:
+      'A capstone system for a fictional retailer, built with Amazon Bedrock AgentCore and Strands Agents. A routing agent delegates to specialists, policy retrievers run in parallel, and agents coordinate through versioned DynamoDB state.',
+    category: 'ai',
+    categories: ['ai', 'cloud'],
+    stack: [
+      'Amazon Bedrock AgentCore',
+      'Strands Agents SDK',
+      'Python',
+      'Claude Haiku 4.5 and Sonnet 4.5',
+      'Bedrock Guardrails',
+      'Bedrock Knowledge Bases',
+      'Amazon S3 Vectors',
+      'Amazon DynamoDB',
+      'CloudWatch',
+      'AWS X-Ray',
+    ],
+    date: 'Oct 2026',
+    featured: true,
+    links: {},
+    hasDocumentation: true,
+  },
+
+  {
     id: '1',
     slug: 'flic-movies',
     title: 'Flic Movies',
     subtitle: 'Full-stack movie streaming monorepo',
     description:
-      'A streaming web application built as a monorepo, pairing a Next.js frontend with a JWT-authenticated NestJS API, Prisma ORM, PostgreSQL, and Redis.',
+      'An ISR-optimized Next.js frontend and Express + TypeScript API monorepo for movie discovery, JWT-cookie authentication, profiles, watchlists, and comments, using Prisma with PostgreSQL and TMDB.',
     category: 'fullstack',
-    stack: ['Next.js 16', 'NestJS 11', 'TypeScript', 'Tailwind CSS v4', 'Prisma ORM', 'PostgreSQL'],
+    stack: ['Next.js 16 App Router + ISR', 'Express', 'TypeScript', 'Tailwind CSS v4', 'Prisma ORM', 'PostgreSQL', 'TMDB API v3', 'Playwright'],
     date: 'Jan 15, 2026',
     featured: true,
     screenshot: '/images/projects/flic-movies.png',

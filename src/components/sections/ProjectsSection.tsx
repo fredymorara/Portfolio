@@ -14,7 +14,7 @@ const ProjectsSection = () => {
       <div className="mx-auto w-full max-w-[1400px]">
         <SectionHeader
           title="Selected work"
-          description="Deployed applications, each built around a concrete problem, a chosen stack, and a live URL or repository."
+          description="Selected software projects across full-stack products, AI agents, and cloud systems, with the architecture and decisions behind each."
           action={{ label: `All ${projects.length} projects`, href: '/work' }}
           headlineClassName="text-4xl font-medium leading-none tracking-[-0.05em] text-white md:text-7xl"
         />

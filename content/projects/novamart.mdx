@@ -1,0 +1,83 @@
+---
+title: "NovaMart: Multi-Agent Customer Support System"
+description: "A Future AWS Agent Engineer capstone using Strands Agents and Amazon Bedrock AgentCore to route support requests, retrieve policies in parallel, and coordinate specialist agents through shared DynamoDB state."
+---
+
+## Overview
+
+NovaMart is a customer-support system for a fictional online retailer. It routes customer requests to specialist agents that retrieve order and customer facts, assess return eligibility, answer policy questions, and compose the final response.
+
+I built the project as the capstone for the Future AWS Agent Engineer Nanodegree from Udacity and AWS. It passed capstone review in October 2026.
+
+## System architecture
+
+The system has five primary agents and three policy-retriever sub-agents:
+
+- **OrchestratorAgent:** Uses Claude Haiku 4.5 at temperature 0.0 to initialize each session and route the request. It does not write the customer-facing response.
+- **InventoryAgent:** Uses Claude Sonnet 4.5 to read order, customer, and membership-tier facts from DynamoDB without making policy decisions.
+- **RefundAgent:** Uses Claude Sonnet 4.5 to apply the return window: 30 days for Standard customers and 60 days for Premium customers.
+- **PolicyAgent:** Uses Claude Sonnet 4.5 to coordinate the policy retrievers and synthesize their evidence into a grounded answer.
+- **ReturnsRetriever, ShippingRetriever, and WarrantyRetriever:** Each queries its own Amazon Bedrock Knowledge Base.
+- **CommunicationAgent:** Uses Claude Sonnet 4.5 to compose the final, customer-facing response from the workflow record.
+
+The main agents share a versioned `WorkflowStateTable` record in DynamoDB, keyed by `session_id`. Optimistic locking prevents a worker from silently overwriting state that another worker has already updated.
+
+## Request routing
+
+Every request initializes a session, and the CommunicationAgent is the final step. The orchestrator routes other work by intent:
+
+- Order-status and return requests go to InventoryAgent, then RefundAgent.
+- Return, shipping, and warranty questions go to PolicyAgent.
+- Account-tier questions go to InventoryAgent only; policy documents are not treated as customer records.
+- Arithmetic questions go directly to CommunicationAgent, skipping the inventory, policy, and refund agents.
+
+This keeps retrieval, eligibility decisions, and customer communication in separate responsibilities. The orchestrator controls the flow without becoming another source of customer-facing answers.
+
+## Parallel policy retrieval
+
+Each policy domain has a separate Bedrock Knowledge Base backed by S3 Vectors and embedded with Amazon Titan Embed Text v2. The `search_all_policies` tool starts all three retrievers concurrently with Python's `ThreadPoolExecutor`; PolicyAgent then synthesizes their returned passages.
+
+In the captured policy-question run, the three retrievals completed in about 14 seconds, and the full PolicyAgent step took 25.8 seconds. These are observed timings from the capstone run, not service-level guarantees.
+
+## Guardrails, memory, and observability
+
+A versioned Amazon Bedrock Guardrail is attached to the deployed AgentCore Runtime. Its configuration includes content filters, PII blocking and anonymization, a managed profanity filter, and denied topics covering competitor products, price negotiations, and legal threats. The pricing boundary explicitly allows arithmetic using a stated discount while disallowing haggling or requests to change an advertised price.
+
+The runtime also uses AgentCore Memory with a session-summary strategy and seven-day event expiry. CloudWatch Logs capture runtime output at INFO level, while AWS X-Ray traces requests with 100% sampling so routing and Knowledge Base retrieval steps can be inspected.
+
+## Test evidence and scenarios
+
+The project journal records 30 passing automated checks across Tasks 2–5. It reports the published Guardrail version as READY, the runtime as READY, the memory resource as ACTIVE, and all three Knowledge Bases as ACTIVE with completed syncs.
+
+Three captured scenarios demonstrate the routing and shared-state behavior:
+
+- **Return request:** InventoryAgent found an order for a Premium customer, and RefundAgent approved eligibility under the 60-day window. The record advanced from version 0 to 3 across inventory, refund, and communication steps.
+- **Policy question:** PolicyAgent queried Returns, Shipping, and Warranty retrievers in parallel before CommunicationAgent wrote the response.
+- **Calculation:** The request went straight to CommunicationAgent, producing one state write from version 0 to 1 without invoking the other specialists.
+
+The return run demonstrated an eligibility decision, but it did not exercise the `initiate_refund` tool. The actual return-record update therefore remains unverified.
+
+## Engineering decisions
+
+- **Separate routing from reasoning:** Claude Haiku 4.5 handles deterministic routing, while Claude Sonnet 4.5 handles specialist work.
+- **Separate facts from decisions:** InventoryAgent reports database facts; RefundAgent applies the return policy to those facts.
+- **Share state, not long transcripts:** Workers exchange structured findings through one versioned DynamoDB record.
+- **Retrieve independently, then synthesize:** Each policy retriever has a single domain, and PolicyAgent is responsible for combining their evidence.
+- **Centralize the customer response:** CommunicationAgent is the only agent that writes the final reply.
+
+## Known limitations and next steps
+
+- **Sequential latency:** The three worker steps in the captured return flow took about 45 seconds in total. Streaming the final response and parallelizing independent work are candidate improvements.
+- **Overlapping policy sources:** The shared `customer_tiers.txt` appeared under all three policy prefixes, so retrievers sometimes returned overlapping or conflicting material. Cleaner source documents and explicit conflict reconciliation would improve grounding.
+- **Refund hand-off:** The captured run approved eligibility but did not call `initiate_refund`. A clear confirmation or tool-use step is needed before claiming that the transaction itself is complete.
+- **Rounding rule:** The discount scenario returned $134.95, while rounding the final total produces $134.96. The calculation prompt needs an explicit rounding convention.
+- **Streaming output:** Text from parallel sub-agents interleaved in the live terminal view; the collected results and final answer were unaffected.
+- **Evidence still to capture:** The journal does not include demonstrations of denied guardrail scenarios, memory recall across sessions, or the Task 6 observability test. Those behaviors are not claimed here.
+
+## Capstone scope
+
+The capstone started from course-provided AWS infrastructure and setup scaffolding; this was not a claim that every cloud resource was built from scratch. My implementation focused on the agent roles, tools and routing, parallel policy retrieval, optimistic shared-state workflow, guardrail versioning, and integration of the agents with the deployed runtime.
+
+## Technology
+
+Amazon Bedrock AgentCore Runtime, Memory, and Observability; Strands Agents SDK; Python; Claude Haiku 4.5 and Sonnet 4.5; Amazon Bedrock Guardrails and Knowledge Bases; S3 Vectors; Amazon Titan Embed Text v2; Amazon DynamoDB; Amazon S3; AWS CloudFormation; IAM; CloudWatch Logs; and AWS X-Ray.

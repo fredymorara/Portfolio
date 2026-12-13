@@ -11,13 +11,22 @@ const NavBar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const previousOverflow = useRef<string | null>(null);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  const wasMobileMenuOpen = useRef(false);
 
-  // Both the page links and the social links in the dropdown close it the same way.
   const closeMenu = () => {
     setIsMobileMenuOpen(false);
-    toggleBtnRef.current?.focus();
   };
+
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      closeBtnRef.current?.focus();
+    } else if (wasMobileMenuOpen.current) {
+      toggleBtnRef.current?.focus();
+    }
+    wasMobileMenuOpen.current = isMobileMenuOpen;
+  }, [isMobileMenuOpen]);
 
   useEffect(() => {
     if (isMobileMenuOpen) {
@@ -43,24 +52,25 @@ const NavBar = () => {
       if (e.key === 'Escape') {
         e.preventDefault();
         setIsMobileMenuOpen(false);
-        toggleBtnRef.current?.focus();
         return;
       }
 
       if (e.key === 'Tab' && dialogRef.current) {
-        const dialogFocusable = Array.from(
+        const focusableElements = Array.from(
           dialogRef.current.querySelectorAll<HTMLElement>(
             'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
           )
         );
-        // The toggle doubles as the Close button while the menu is open, so it
-        // must be part of the trap for keyboard users.
-        const toggle = toggleBtnRef.current;
-        const focusableElements = toggle ? [toggle, ...dialogFocusable] : dialogFocusable;
         if (focusableElements.length === 0) return;
 
         const firstElement = focusableElements[0];
         const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (!dialogRef.current.contains(document.activeElement)) {
+          e.preventDefault();
+          (e.shiftKey ? lastElement : firstElement).focus();
+          return;
+        }
 
         if (e.shiftKey && document.activeElement === firstElement) {
           e.preventDefault();
@@ -95,17 +105,19 @@ const NavBar = () => {
             <NavIcons />
           </div>
 
-          <button
-            ref={toggleBtnRef}
-            type="button"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label={isMobileMenuOpen ? 'Close mobile menu' : 'Open mobile menu'}
-            aria-expanded={isMobileMenuOpen}
-            aria-controls="mobile-menu-dialog"
-            className="flex h-11 w-11 items-center justify-center text-white/70 transition-[color,transform] duration-200 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start lg:hidden"
-          >
-            {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+          {!isMobileMenuOpen && (
+            <button
+              ref={toggleBtnRef}
+              type="button"
+              onClick={() => setIsMobileMenuOpen(true)}
+              aria-label="Open mobile menu"
+              aria-expanded={false}
+              aria-controls="mobile-menu-dialog"
+              className="flex h-11 w-11 items-center justify-center text-white/70 transition-[color,transform] duration-200 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start lg:hidden"
+            >
+              <Menu size={22} />
+            </button>
+          )}
         </motion.div>
       </header>
 
@@ -123,6 +135,17 @@ const NavBar = () => {
             transition={{ duration: 0.3 }}
             className="fixed inset-x-0 bottom-0 top-[72px] z-40 flex flex-col items-center overflow-y-auto bg-background"
           >
+            <div className="flex w-full justify-end px-6 py-4">
+              <button
+                ref={closeBtnRef}
+                type="button"
+                onClick={closeMenu}
+                aria-label="Close mobile menu"
+                className="flex h-11 w-11 items-center justify-center text-white/70 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
+              >
+                <X size={22} />
+              </button>
+            </div>
             <div className="my-auto flex flex-col items-center gap-10 px-6 py-8">
               <NavLinks isMobile={true} onLinkClick={closeMenu} />
               <div className="h-px w-24 bg-gradient-to-r from-transparent via-white/20 to-transparent" />

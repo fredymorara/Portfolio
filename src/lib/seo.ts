@@ -32,7 +32,7 @@ export const siteMetadata: Metadata = {
     'Full Stack Developer',
     'Next.js 16 Developer',
     'React Developer',
-    'NestJS Developer',
+    'Express Developer',
     'Python Developer',
     'RAG Pipelines',
     'Agentic AI',
@@ -44,7 +44,7 @@ export const siteMetadata: Metadata = {
     'Next.js',
     'Tailwind CSS v4',
     'Node.js',
-    'NestJS',
+    'Express',
     'Prisma ORM',
     'Drizzle ORM',
     'Supabase',
@@ -190,9 +190,9 @@ export const siteJsonLd = {
         '@type': 'Occupation',
         name: 'Full-Stack Developer & AI Engineer',
         description:
-          'Specializes in scalable web applications with Next.js/NestJS, intelligent RAG pipelines, and modern AI integrations using AWS Bedrock and Microsoft Foundry.',
+          'Specializes in scalable web applications with Next.js and Express, intelligent RAG pipelines, and modern AI integrations using AWS Bedrock and Microsoft Foundry.',
         skills:
-          'TypeScript, Python, Next.js 16, React 19, NestJS 11, AWS Bedrock, Microsoft Foundry, Azure AI, MCP, Node.js, Tailwind CSS v4, Prisma, Drizzle, PostgreSQL, MongoDB, Supabase, Pinecone, OpenAI, LangChain, Docker, Neon, Better Auth',
+          'TypeScript, Python, Next.js 16, React 19, Express, AWS Bedrock, Microsoft Foundry, Azure AI, MCP, Node.js, Tailwind CSS v4, Prisma, Drizzle, PostgreSQL, MongoDB, Supabase, Pinecone, OpenAI, LangChain, Docker, Neon, Better Auth',
         occupationLocation: {
           '@type': 'Country',
           name: 'Kenya',
@@ -213,7 +213,7 @@ export const siteJsonLd = {
 
       // ── Skills (machine-readable list) ──
       knowsAbout: [
-        'TypeScript', 'Next.js 16', 'React 19', 'NestJS 11', 'Python 3', 'AWS Bedrock',
+        'TypeScript', 'Next.js 16', 'React 19', 'Python 3', 'AWS Bedrock',
         'Microsoft Foundry', 'Azure AI', 'MCP', 'Node.js', 'Tailwind CSS v4', 'Swagger',
         'MS Agent Framework', 'PostgreSQL', 'MongoDB', 'Pinecone', 'OpenAI API', 'LangChain',
         'RAG Pipelines', 'JavaScript', 'Express', 'SQL', 'Git', 'GitHub',
@@ -331,7 +331,7 @@ export const siteJsonLd = {
       '@type': 'SoftwareApplication',
       name: 'Flic Movies',
       description:
-        'A modern streaming web application built as a monorepo, pairing a dynamic Next.js frontend with a heavily secured NestJS backend.',
+        'An ISR-optimized Next.js streaming frontend and Express + TypeScript API monorepo using TMDB, Prisma, and PostgreSQL for movie discovery, authentication, watchlists, and comments.',
       url: 'https://flicmovies.me',
       applicationCategory: 'EntertainmentApplication',
       operatingSystem: 'Web',
@@ -340,12 +340,13 @@ export const siteJsonLd = {
       codeRepository: 'https://github.com/fredymorara/movies',
       programmingLanguage: [
         'Next.js 16',
-        'NestJS 11',
+        'Express',
         'TypeScript',
         'Tailwind CSS v4',
         'Prisma ORM',
         'PostgreSQL',
-        'Redis',
+        'TMDB API v3',
+        'Playwright',
       ],
     },
     {
@@ -382,6 +383,27 @@ export const siteJsonLd = {
       datePublished: '2026-02-15',
       programmingLanguage: ['AWS Bedrock', 'MCP Gateways', 'TypeScript', 'Node.js', 'Next.js 15'],
     },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'NovaMart: Multi-Agent Customer Support System',
+      description:
+        'A Future AWS Agent Engineer capstone using Strands Agents and Amazon Bedrock AgentCore to route support requests, retrieve policies in parallel, and coordinate specialist agents through shared DynamoDB state.',
+      url: `${siteUrl}/work/novamart`,
+      applicationCategory: 'BusinessApplication',
+      author: { '@id': `${siteUrl}/#person` },
+      programmingLanguage: ['Python'],
+      softwareRequirements: [
+        'Amazon Bedrock AgentCore',
+        'Strands Agents SDK',
+        'Claude Haiku 4.5 and Sonnet 4.5',
+        'Amazon Bedrock Guardrails',
+        'Amazon Bedrock Knowledge Bases',
+        'Amazon S3 Vectors',
+        'Amazon DynamoDB',
+        'Amazon CloudWatch',
+        'AWS X-Ray',
+      ],
+    },
 
     // ── Skills ItemList (machine-readable skill inventory) ──
     {
@@ -390,7 +412,7 @@ export const siteJsonLd = {
       name: 'Technical Skills',
       description: 'Technical skills and competencies of Fredrick Momanyi Morara',
       itemListElement: [
-        'TypeScript', 'Next.js 16', 'React 19', 'NestJS 11', 'Python 3', 'AWS Bedrock',
+        'TypeScript', 'Next.js 16', 'React 19', 'Python 3', 'AWS Bedrock',
         'Microsoft Foundry', 'Azure AI', 'MCP', 'Node.js', 'Tailwind CSS v4', 'Swagger',
         'MS Agent Framework', 'PostgreSQL', 'MongoDB', 'Pinecone', 'OpenAI API', 'LangChain',
         'RAG Pipelines', 'JavaScript', 'Express', 'SQL', 'Git', 'GitHub',

@@ -14,7 +14,7 @@ export const capabilities: Capability[] = [
     id: 'full-stack',
     title: 'Full-Stack',
     description:
-      'I build web applications end to end, pairing React and Next.js interfaces with Node.js, NestJS, or Python APIs, relational databases, auth, and production deployments.',
+      'I build web applications end to end, pairing React and Next.js interfaces with Node.js and Express or Python APIs, relational databases, auth, and production deployments.',
   },
   {
     id: 'applied-ai',
@@ -47,7 +47,6 @@ export const toolGroups: ToolGroup[] = [
     category: 'Backend & Data',
     items: [
       'Node.js',
-      'NestJS',
       'Express',
       'PostgreSQL',
       'MongoDB',

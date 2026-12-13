@@ -3,6 +3,7 @@ import { MDXRemote } from 'next-mdx-remote/rsc';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from 'lucide-react';
+import { Children, isValidElement, type ComponentProps, type ReactNode } from 'react';
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
@@ -14,7 +15,6 @@ import {
   getProjectCategories,
   ProjectCategory,
 } from '@/data/projects';
-import PageHeader from '@/components/layout/PageHeader';
 
 const CATEGORY_LABELS: Record<ProjectCategory, string> = {
   web: 'Web App',
@@ -89,7 +89,69 @@ export async function generateMetadata({
   };
 }
 
-const mdxComponents = {};
+interface CaseStudySection {
+  id: string;
+  title: string;
+  slug: string;
+  occurrence: number;
+}
+
+function headingText(children: ReactNode): string {
+  return Children.toArray(children)
+    .map((child) => {
+      if (typeof child === 'string' || typeof child === 'number') return String(child);
+      if (isValidElement<{ children?: ReactNode }>(child)) return headingText(child.props.children);
+      return '';
+    })
+    .join('')
+    .trim();
+}
+
+function headingSlug(title: string): string {
+  return title
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '') || 'section';
+}
+
+function getCaseStudySections(content: string): CaseStudySection[] {
+  const occurrences = new Map<string, number>();
+
+  return Array.from(content.matchAll(/^##\s+(.+)$/gm), ([, rawTitle]) => {
+    const title = rawTitle.replace(/[`*_~]/g, '').trim();
+    const slug = headingSlug(title);
+    const occurrence = occurrences.get(slug) ?? 0;
+    occurrences.set(slug, occurrence + 1);
+
+    return {
+      id: occurrence === 0 ? slug : `${slug}-${occurrence + 1}`,
+      title,
+      slug,
+      occurrence,
+    };
+  });
+}
+
+function createMdxComponents(sections: CaseStudySection[]) {
+  const occurrences = new Map<string, number>();
+
+  return {
+    h2: ({ children, ...props }: ComponentProps<'h2'>) => {
+      const slug = headingSlug(headingText(children));
+      const occurrence = occurrences.get(slug) ?? 0;
+      occurrences.set(slug, occurrence + 1);
+      const section = sections.find((item) => item.slug === slug && item.occurrence === occurrence);
+
+      return (
+        <h2 {...props} id={section?.id ?? slug}>
+          {children}
+        </h2>
+      );
+    },
+  };
+}
 
 export default async function ProjectDocPage({
   params,
@@ -114,6 +176,8 @@ export default async function ProjectDocPage({
     const { content } = matter(raw);
     mdxContent = content;
   }
+  const sections = mdxContent ? getCaseStudySections(mdxContent) : [];
+  const mdxComponents = createMdxComponents(sections);
 
   const siteUrl = 'https://freddymorara.tech';
   const jsonLd = {
@@ -165,56 +229,66 @@ export default async function ProjectDocPage({
     .join(' / ');
 
   return (
-    <div className="mx-auto min-h-screen w-full max-w-[1400px] px-6 pb-20 pt-28 text-white md:px-12 md:pb-28 md:pt-36 xl:px-20">
+    <div className="mx-auto min-h-screen w-full max-w-[1680px] px-5 pb-20 pt-28 text-white sm:px-6 md:px-8 md:pb-28 md:pt-36 xl:px-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <PageHeader
-        backHref="/work"
-        backLabel="All projects"
-        title={project.title}
-        description={project.subtitle}
-        meta={
-          <div className="space-y-3">
+      <header className="mb-12 border-b border-white/10 pb-10 md:mb-16 md:pb-12">
+        <Link href="/work" className="text-link text-link-back mb-10 md:mb-12">
+          <ArrowLeft size={16} strokeWidth={1.6} />
+          <span>All projects</span>
+        </Link>
+
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(20rem,0.7fr)] lg:items-end lg:gap-12">
+          <div className="min-w-0">
+            <h1 className="text-4xl font-medium tracking-[-0.05em] text-white text-balance sm:text-5xl md:text-7xl">
+              {project.title}
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/60 text-pretty">
+              {project.subtitle}
+            </p>
+          </div>
+
+          <div className="min-w-0 border-y border-white/10 py-5">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-Silkscreen text-xs uppercase tracking-[0.2em] text-white/55">
               <span>{project.date}</span>
               <span className="h-1 w-1 rounded-full bg-accent-sunset-start" aria-hidden="true" />
               <span>{categories}</span>
             </div>
-            <p className="text-sm leading-relaxed text-white/60 text-pretty">
+            <p className="mt-4 text-sm leading-relaxed text-white/70 text-pretty">
               {project.stack.join(' · ')}
             </p>
+            {(project.links.live || project.links.github) && (
+              <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3">
+                {project.links.live && (
+                  <a
+                    href={project.links.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link"
+                  >
+                    <span>View live</span>
+                    <ArrowUpRight size={16} strokeWidth={1.6} />
+                  </a>
+                )}
+                {project.links.github && (
+                  <a
+                    href={project.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link"
+                  >
+                    <span>Source on GitHub</span>
+                    <Github size={16} strokeWidth={1.6} />
+                  </a>
+                )}
+              </div>
+            )}
           </div>
-        }
-        actions={
-          <>
-            {project.links.live && (
-              <a
-                href={project.links.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link"
-              >
-                <span>View live</span>
-                <ArrowUpRight size={16} strokeWidth={1.6} />
-              </a>
-            )}
-            {project.links.github && (
-              <a
-                href={project.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link"
-              >
-                <span>Source on GitHub</span>
-                <Github size={16} strokeWidth={1.6} />
-              </a>
-            )}
-          </>
-        }
-      />
+        </div>
+      </header>
 
       {project.screenshot && (
         <div className="mb-12 overflow-hidden border border-white/10 bg-card-bg md:mb-16">
@@ -231,26 +305,73 @@ export default async function ProjectDocPage({
         </div>
       )}
 
-      {mdxContent ? (
-        <article
-          className="prose prose-invert prose-lg max-w-[70ch]
-          prose-headings:font-medium prose-headings:tracking-tight prose-headings:text-white prose-headings:text-balance
-          prose-p:text-white/65 prose-p:leading-relaxed prose-p:text-pretty
-          prose-blockquote:font-Outfit prose-blockquote:not-italic prose-blockquote:border-l-accent-sunset-start prose-blockquote:text-white/65
-          prose-a:text-accent-sunset-start prose-a:no-underline hover:prose-a:underline
-          prose-strong:text-white prose-strong:font-medium
-          prose-code:text-accent-sunset-start prose-code:before:content-none prose-code:after:content-none
-          prose-ul:text-white/65 prose-li:marker:text-white/40 [&_li]:text-pretty"
-        >
-          <MDXRemote source={mdxContent} components={mdxComponents} />
-        </article>
-      ) : (
-        <div className="border-t border-white/10 py-12">
-          <p className="text-lg text-white/60">
-            Detailed write-up in progress. Use the live site or GitHub links above to inspect the code.
-          </p>
-        </div>
-      )}
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,1.7fr)_minmax(18rem,0.8fr)] lg:gap-16 xl:gap-20">
+        {mdxContent ? (
+          <article
+            className="prose prose-invert prose-lg order-2 w-full max-w-[74ch] lg:order-1
+            prose-headings:font-medium prose-headings:tracking-tight prose-headings:text-white prose-headings:text-balance
+            prose-p:text-white/65 prose-p:leading-relaxed prose-p:text-pretty
+            prose-blockquote:font-Outfit prose-blockquote:not-italic prose-blockquote:border-l-accent-sunset-start prose-blockquote:text-white/65
+            prose-a:text-accent-sunset-start prose-a:no-underline hover:prose-a:underline
+            prose-strong:text-white prose-strong:font-medium
+            prose-code:text-accent-sunset-start prose-code:before:content-none prose-code:after:content-none
+            prose-ul:text-white/65 prose-li:marker:text-white/40 [&_li]:text-pretty"
+          >
+            <MDXRemote source={mdxContent} components={mdxComponents} />
+          </article>
+        ) : (
+          <div className="border-t border-white/10 py-12">
+            <p className="text-lg text-white/60">
+              Detailed write-up in progress. Use the live site or GitHub links above to inspect the code.
+            </p>
+          </div>
+        )}
+
+        {sections.length > 0 && (
+          <>
+            <details className="order-1 border-y border-white/10 py-4 lg:hidden">
+              <summary className="min-h-11 cursor-pointer py-3 font-Silkscreen text-xs uppercase tracking-[0.2em] text-white/70">
+                On this page
+              </summary>
+              <ul className="space-y-1 pb-3">
+                {sections.map((section) => (
+                  <li key={section.id}>
+                    <a
+                      href={`#${section.id}`}
+                      className="inline-flex min-h-11 items-center text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
+                    >
+                      {section.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+
+            <aside className="order-2 hidden lg:block">
+              <nav
+                aria-label="Case study sections"
+                className="sticky top-28 border-y border-white/10 py-5"
+              >
+                <h2 className="mb-4 font-Silkscreen text-xs uppercase tracking-[0.2em] text-white/70">
+                  On this page
+                </h2>
+                <ul className="space-y-1">
+                  {sections.map((section) => (
+                    <li key={section.id}>
+                      <a
+                        href={`#${section.id}`}
+                        className="inline-flex min-h-11 items-center text-sm leading-snug text-white/70 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sunset-start"
+                      >
+                        {section.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </aside>
+          </>
+        )}
+      </div>
 
       <nav
         aria-label="Project navigation"

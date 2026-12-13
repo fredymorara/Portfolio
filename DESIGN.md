@@ -102,7 +102,7 @@ A near-black ground carrying a single warm accent family.
 - **Title** (500, 1.5rem to 3rem, tracking -0.045em): Project, capability, experience, and education titles.
 - **Body** (400, 1rem to 1.25rem, line-height 1.7): Paragraphs set to a 65ch to 75ch measure.
 - **Label** (Silkscreen, 12px, tracking 0.2em, uppercase): Dates, categories, navigation links, and scroll cues. Never smaller than 12px.
-- **Stack list** (Outfit, 14px, line-height 1.7): Technical stack lists stay in Outfit body copy with pretty wrapping, never stretched Silkscreen.
+- **Stack list** (Outfit, 14px, line-height 1.7): Project cards show four primary technologies plus a count of the remainder; stack copy stays in Outfit body text with pretty wrapping, never stretched Silkscreen.
 
 ### Named Rules
 **The One Voice Rule.** Outfit and Silkscreen carry the entire site. No third typeface, no italic display, and no system display fallback.

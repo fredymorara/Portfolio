@@ -167,7 +167,10 @@ const ProjectCard = memo(function ProjectCard({
 
         {/* A stack list is prose, not a label: Outfit body at 14px, never stretched Silkscreen. */}
         <p className="mt-6 text-sm leading-relaxed text-white/60 text-pretty">
-          {project.stack.join(' · ')}
+          {project.stack.slice(0, 4).join(' · ')}
+          {project.stack.length > 4 && (
+            <span className="text-white/55"> · +{project.stack.length - 4} more</span>
+          )}
         </p>
 
         <div className="mt-8">

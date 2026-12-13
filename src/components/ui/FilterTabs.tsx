@@ -34,7 +34,7 @@ const FilterTabs = memo(function FilterTabs({ tabs, active, onChange }: FilterTa
           >
             <span>{label}</span>
             {count !== undefined && (
-              <span className={isActive ? 'text-accent-sunset-start' : 'text-white/35'}>
+              <span className={isActive ? 'text-accent-sunset-start' : 'text-white/55'}>
                 {count}
               </span>
             )}

@@ -17,7 +17,7 @@ const name = ['FREDRICK', 'MORARA'];
 const roles = [
   'Full-stack developer',
   'AI systems builder',
-  'Next.js, NestJS and Python',
+  'Software engineer',
 ];
 
 const letter = {
